@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { ArrowRight, Box } from 'lucide-react';
 import { SCHOOL_INFO } from '../../../data/schoolData';
 
 const ease = [0.22, 1, 0.36, 1];
 const TYPEWRITER_TEXT = 'WELCOME TO GREENFIELD INTERNATIONAL SCHOOL';
 
-export default function Hero({ onOpenAdmissions, onOpenAssistant }) {
+export default function Hero({ onOpenTour }) {
   const [displayedText, setDisplayedText] = useState('');
   const [isTypingComplete, setIsTypingComplete] = useState(false);
 
@@ -220,8 +220,16 @@ export default function Hero({ onOpenAdmissions, onOpenAssistant }) {
             Lead.
           </motion.h1>
         </div>
-
-
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={onOpenTour}
+          className="group mt-3 inline-flex items-center gap-3 rounded-full border border-[#DABA86] bg-[#09382D]/95 px-6 py-3.5 text-sm font-semibold text-white shadow-xl backdrop-blur-md transition hover:bg-[#124D3C] hover:shadow-[0_0_22px_#C5A88080] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+        >
+          <Box size={20} className="text-[#E4C58F] transition-transform motion-safe:group-hover:rotate-12" />
+          Explore Campus in 3D
+          <ArrowRight size={17} className="text-[#E4C58F] transition-transform motion-safe:group-hover:translate-x-1" />
+        </button>
 
       </div>
 
