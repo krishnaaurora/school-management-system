@@ -1,0 +1,24 @@
+{
+  "schema": "game_dev.job.v1",
+  "id": "job_ac8def12-9b3c-4d50-959a-c6f01c852588",
+  "operation": "tool.configure.blender",
+  "status": "completed",
+  "request": {
+    "positionals": [
+      "tool",
+      "configure",
+      "blender"
+    ],
+    "flags": {
+      "executable": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe"
+    }
+  },
+  "attempts": 1,
+  "eventCount": 1,
+  "artifacts": [],
+  "createdAt": "2026-10-12T08:21:12.306Z",
+  "updatedAt": "2026-10-12T08:21:12.606Z",
+  "startedAt": "2026-10-12T08:21:12.338Z",
+  "completedAt": "2026-10-12T08:21:12.606Z",
+  "receiptPath": "C:\\Users\\krish\\Desktop\\SCH\\assets\\generated\\.game-dev\\jobs\\job_ac8def12-9b3c-4d50-959a-c6f01c852588\\receipt.json"
+}

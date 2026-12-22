@@ -1,0 +1,1 @@
+{"schema":"game_dev.event.v1","event_id":"evt_255667ed-ceeb-48e7-a9a9-3a974f935a72","job_id":"job_ac8def12-9b3c-4d50-959a-c6f01c852588","sequence":0,"timestamp":"2026-10-12T08:21:12.344Z","type":"started","operation":"tool.configure.blender","data":{"version":"1.5.0"}}

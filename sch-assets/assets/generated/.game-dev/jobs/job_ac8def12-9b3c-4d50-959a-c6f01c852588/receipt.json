@@ -1,0 +1,18 @@
+{
+  "schema": "game_dev.receipt.v1",
+  "operation": "tool.configure",
+  "result": {
+    "schema": "game_dev.tool_configuration_result.v1",
+    "tool": "blender",
+    "saved": true,
+    "processLaunched": false,
+    "selection": {
+      "executablePath": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe",
+      "resolvedPath": "C:\\Program Files\\Blender Foundation\\Blender 5.2\\blender.exe",
+      "sha256": "f141a3c5754500e6f84361099a4cd53f0bb7662b6a0d2cfaaa8fbb63e92234a0"
+    },
+    "configurationPath": "C:\\Users\\krish\\AppData\\Roaming\\Game Development Studio\\tools.json",
+    "evidenceCeiling": "Saved executable bytes only; version and runtime environment have not been checked."
+  },
+  "completedAt": "2026-10-12T08:21:12.594Z"
+}

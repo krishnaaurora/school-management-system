@@ -1,0 +1,32 @@
+{
+  "schema": "game_dev.job.v1",
+  "id": "job_eb8ccad7-26cf-4505-91d4-653408eb95c3",
+  "operation": "asset.normalize",
+  "status": "completed",
+  "request": {
+    "positionals": [
+      "asset",
+      "normalize",
+      "C:\\Users\\krish\\Desktop\\SCH\\school-management-system\\3d-campus\\exports\\greenfield_full_campus.glb"
+    ],
+    "flags": {
+      "output": "C:\\Users\\krish\\Desktop\\SCH\\school-management-system\\3d-campus\\exports\\greenfield_full_campus_optimized.glb"
+    },
+    "input": {
+      "unwrapMissingUVs": true,
+      "cleanGeometry": false,
+      "normalizeMaterials": true,
+      "angleLimitDegrees": 66,
+      "islandMargin": 0.002,
+      "timeoutSeconds": 600
+    }
+  },
+  "attempts": 1,
+  "eventCount": 2,
+  "artifacts": [],
+  "createdAt": "2026-10-12T08:53:12.702Z",
+  "updatedAt": "2026-10-12T08:53:26.731Z",
+  "startedAt": "2026-10-12T08:53:12.735Z",
+  "completedAt": "2026-10-12T08:53:26.731Z",
+  "receiptPath": "C:\\Users\\krish\\Desktop\\SCH\\assets\\generated\\.game-dev\\jobs\\job_eb8ccad7-26cf-4505-91d4-653408eb95c3\\receipt.json"
+}
