@@ -1,68 +1,57 @@
 import apiClient from '../../services/apiClient';
-import {
-  INITIAL_STUDENT_PROFILE,
-  INITIAL_STUDENT_SUMMARY,
-  INITIAL_STUDENT_TIMETABLE,
-  INITIAL_STUDENT_ATTENDANCE,
-  INITIAL_STUDENT_SUBJECTS,
-  INITIAL_STUDENT_TEACHERS,
-  INITIAL_STUDENT_EXAMS,
-  INITIAL_STUDENT_ANNOUNCEMENTS,
-  INITIAL_STUDENT_NOTIFICATIONS
-} from '../../data/studentData';
 
 export const studentApi = {
   getProfile: async () => {
     try {
       const res = await apiClient.get('/students/profile');
-      return res.data || INITIAL_STUDENT_PROFILE;
+      return res.data || null;
     } catch {
-      return INITIAL_STUDENT_PROFILE;
+      return null;
     }
   },
 
   getTimetable: async () => {
     try {
       const res = await apiClient.get('/students/timetable');
-      return res.data || INITIAL_STUDENT_TIMETABLE;
+      return res.data || {};
     } catch {
-      return INITIAL_STUDENT_TIMETABLE;
+      return {};
     }
   },
 
   getAttendance: async () => {
     try {
       const res = await apiClient.get('/students/attendance');
-      return res.data || INITIAL_STUDENT_ATTENDANCE;
+      return res.data || { overall: 0, subjects: [], monthly: [] };
     } catch {
-      return INITIAL_STUDENT_ATTENDANCE;
+      return { overall: 0, subjects: [], monthly: [] };
     }
   },
 
   getExams: async () => {
     try {
       const res = await apiClient.get('/students/exams');
-      return res.data || INITIAL_STUDENT_EXAMS;
+      return res.data || [];
     } catch {
-      return INITIAL_STUDENT_EXAMS;
+      return [];
     }
   },
 
   getAnnouncements: async () => {
     try {
       const res = await apiClient.get('/students/announcements');
-      return res.data || INITIAL_STUDENT_ANNOUNCEMENTS;
+      return res.data || [];
     } catch {
-      return INITIAL_STUDENT_ANNOUNCEMENTS;
+      return [];
     }
   },
 
   getNotifications: async () => {
     try {
       const res = await apiClient.get('/students/notifications');
-      return res.data || INITIAL_STUDENT_NOTIFICATIONS;
+      return res.data || [];
     } catch {
-      return INITIAL_STUDENT_NOTIFICATIONS;
+      return [];
     }
-  }
+  },
 };

@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   LayoutDashboard, Users, GraduationCap, Building2, Calendar, 
@@ -14,16 +14,30 @@ import UserManagementModule from './UserManagement/UserManagementModule';
 import AdminCopilotModal from './AdminCopilotModal';
 import TimetableMatrixModule from './TimetableManagement/TimetableMatrixModule';
 import LeaveLetterModal from './LeaveLetterModal';
-import { 
-  INITIAL_LEAVE_REQUESTS, TEACHERS_LIST, STUDENTS_LIST, 
-  TIMETABLE_SCHEDULE, AI_SAMPLE_QUERIES 
-} from '../../../data/adminData';
+import { adminApi } from '../api';
+import ApiClient from '../../../services/apiClient';
+
+const AI_QUICK_PROMPTS = [
+  "Analyze tomorrow's substitution workload",
+  "Which teachers are available in Period 3?",
+  "Check Grade 10 board exam readiness",
+];
 
 export default function AdminPortal({ onLogout, onNavigateHome }) {
   const [activeTab, setActiveTab] = useState('dashboard'); // 'dashboard' | 'students' | 'teachers' | 'classes' | 'timetable' | 'attendance' | 'leaves' | 'ai-insights' | 'substitute-planner' | 'notifications' | 'reports' | 'settings'
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [copilotOpen, setCopilotOpen] = useState(false);
-  const [leaveRequests, setLeaveRequests] = useState(INITIAL_LEAVE_REQUESTS);
+  const [leaveRequests, setLeaveRequests] = useState([]);
+  const [teachersList, setTeachersList] = useState([]);
+
+  useEffect(() => {
+    adminApi.getLeaves().then((res) => {
+      if (Array.isArray(res?.data)) setLeaveRequests(res.data);
+    }).catch(() => {});
+    adminApi.getTeachers().then((res) => {
+      if (Array.isArray(res?.data)) setTeachersList(res.data);
+    }).catch(() => {});
+  }, []);
   const [selectedLeave, setSelectedLeave] = useState(null);
   const [viewingLeaveLetter, setViewingLeaveLetter] = useState(null);
   const [customSubstitutions, setCustomSubstitutions] = useState({});
@@ -76,20 +90,22 @@ export default function AdminPortal({ onLogout, onNavigateHome }) {
   const rejectedLeaves = leaveRequests.filter((l) => l.status === 'Rejected');
 
   // AI Query Handler
-  const handleAskAI = (queryText) => {
+  const handleAskAI = async (queryText) => {
     const q = queryText || aiQueryInput;
     if (!q.trim()) return;
 
-    const matched = AI_SAMPLE_QUERIES.find((item) =>
-      item.query.toLowerCase().includes(q.toLowerCase().slice(0, 10))
-    );
+    let answerText = 'Unable to reach AI engine.';
+    try {
+      const res = await ApiClient.post('/ai/query', { query: q });
+      answerText = res?.data?.answer || res?.answer || 'No response received from AI engine.';
+    } catch {
+      answerText = 'Unable to reach the AI operations service. Please ensure the backend server is running.';
+    }
 
     const answerObj = {
       id: Date.now(),
       query: q,
-      answer: matched
-        ? matched.answer
-        : `Verified Institutional Record: Query processed across 68 faculty and 1,248 student profiles. No active compliance or timetable bottlenecks recorded for '${q}'.`,
+      answer: answerText,
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     };
 
@@ -992,13 +1008,13 @@ export default function AdminPortal({ onLogout, onNavigateHome }) {
                 {/* Preset Suggestions */}
                 <div className="mt-3 flex flex-wrap gap-2 text-xs">
                   <span className="text-gray-400 text-[11px] font-semibold py-1">Sample Queries:</span>
-                  {AI_SAMPLE_QUERIES.map((q, idx) => (
+                  {AI_QUICK_PROMPTS.map((q, idx) => (
                     <button
                       key={idx}
-                      onClick={() => handleAskAI(q.query)}
+                      onClick={() => handleAskAI(q)}
                       className="px-2.5 py-1 rounded-lg bg-gray-100 hover:bg-forest-50 hover:text-forest-900 text-gray-700 text-[11px] transition-colors cursor-pointer"
                     >
-                      &ldquo;{q.query}&rdquo;
+                      &ldquo;{q}&rdquo;
                     </button>
                   ))}
                 </div>
@@ -1230,7 +1246,7 @@ export default function AdminPortal({ onLogout, onNavigateHome }) {
                                     ))}
 
                                 {/* Additional Faculty List */}
-                                {TEACHERS_LIST && TEACHERS_LIST
+                                {teachersList && teachersList
                                   .filter((t) => {
                                     const tName = t.name || `${t.firstName} ${t.lastName}`;
                                     const alreadyListed = tName === plan.teacherName || 

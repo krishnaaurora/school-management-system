@@ -1,13 +1,20 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 
 export default function Intro({ onOpenAdmissions }) {
+  const about = useRef(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: about, offset: ['start end', 'start 60%'] });
+  const y = useTransform(scrollYProgress, [0, 1], [32, 0]);
+  const opacity = useTransform(scrollYProgress, [0, 1], [0.35, 1]);
+
   return (
-    <section id="about" className="py-20 lg:py-28 bg-ivory-dark/60 border-y border-ivory-border relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section ref={about} id="about" className="py-12 sm:py-14 lg:py-16 scroll-mt-14 bg-ivory-dark/60 border-y border-ivory-border relative">
+      <motion.div style={reduceMotion ? undefined : { y, opacity }} className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header & Narrative */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-12 items-center">
           
           {/* Left: Editorial Narrative */}
           <div className="lg:col-span-6 xl:col-span-7">
@@ -18,11 +25,11 @@ export default function Intro({ onOpenAdmissions }) {
               </span>
             </div>
 
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-forest-950 leading-[1.15] mb-6">
+            <h2 className="text-[1.65rem] sm:text-3xl lg:text-4xl font-serif font-bold text-forest-950 leading-[1.15] mb-4">
               Education designed for the world students will lead.
             </h2>
 
-            <div className="space-y-4 text-charcoal-700 text-base sm:text-lg leading-relaxed font-normal">
+            <div className="space-y-3 text-charcoal-700 text-[15px] sm:text-base leading-relaxed font-normal">
               <p>
                 At Greenfield International School, we believe education is not a standardized race, but a journey of self-discovery, critical inquiry, and global stewardship. Situated on a purpose-built 15-acre green campus in Hyderabad, GIS brings together international academic rigor and timeless ethical values.
               </p>
@@ -31,7 +38,7 @@ export default function Intro({ onOpenAdmissions }) {
               </p>
             </div>
 
-            <div className="mt-8 pt-6 border-t border-ivory-border flex items-center gap-6">
+            <div className="mt-6 pt-4 border-t border-ivory-border flex items-center gap-6">
               <button
                 onClick={onOpenAdmissions}
                 className="inline-flex items-center gap-2 text-xs uppercase tracking-widest font-bold text-forest-900 hover:text-gold-700 transition-colors group"
@@ -50,7 +57,7 @@ export default function Intro({ onOpenAdmissions }) {
                 <img
                   src="https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1200&auto=format&fit=crop"
                   alt="Students engaged in collaborative international school classroom"
-                  className="w-full h-[380px] sm:h-[460px] object-cover hover:scale-105 transition-transform duration-700"
+                  className="w-full h-60 sm:h-80 lg:h-[356px] object-cover hover:scale-105 transition-transform duration-700"
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-forest-950/70 via-transparent to-transparent pointer-events-none" />
@@ -70,7 +77,7 @@ export default function Intro({ onOpenAdmissions }) {
 
         </div>
 
-      </div>
+      </motion.div>
     </section>
   );
 }

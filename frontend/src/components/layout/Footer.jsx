@@ -18,14 +18,14 @@ export default function Footer({ onOpenAdmissions, onOpenAssistant }) {
 
   return (
     <footer className="bg-forest-950 text-ivory border-t border-forest-900 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-8">
         
         {/* Top Branding Strip */}
-        <div className="flex flex-col md:flex-row items-start md:items-center justify-between pb-12 border-b border-forest-800/70 gap-6">
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between pb-8 border-b border-forest-800/70 gap-6">
           <div className="flex items-center gap-4">
-            <GisEmblem size="lg" />
+            <GisEmblem size="md" />
             <div>
-              <h3 className="font-serif font-bold text-xl sm:text-2xl text-ivory tracking-wide">
+              <h3 className="font-serif font-bold text-lg sm:text-xl text-ivory tracking-wide">
                 {SCHOOL_INFO.name}
               </h3>
               <p className="text-xs uppercase tracking-widest-plus text-gold-400 font-semibold mt-0.5">
@@ -45,7 +45,7 @@ export default function Footer({ onOpenAdmissions, onOpenAssistant }) {
         </div>
 
         {/* Four Editorial Navigation Columns */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12 py-12 border-b border-forest-800/70 text-sm">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-6 lg:gap-8 py-8 border-b border-forest-800/70 text-sm">
           
           {/* Column 1: School */}
           <div>
@@ -152,7 +152,7 @@ export default function Footer({ onOpenAdmissions, onOpenAssistant }) {
               </div>
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-gold-400 flex-shrink-0" />
-                <a href={`mailto:${SCHOOL_INFO.generalEmail}`} className="hover:text-gold-300">
+                <a href={`mailto:${SCHOOL_INFO.generalEmail}`} className="hover:text-gold-300 break-words min-w-0">
                   {SCHOOL_INFO.generalEmail}
                 </a>
               </div>
@@ -171,7 +171,7 @@ export default function Footer({ onOpenAdmissions, onOpenAssistant }) {
         </div>
 
         {/* Bottom Legal & Copyright Bar */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-ivory/50 gap-4">
+        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-ivory/50 gap-4">
           <p>
             © {SCHOOL_INFO.established} {SCHOOL_INFO.name}. All Rights Reserved.
           </p>

@@ -32,16 +32,16 @@ export default function CampusExperience() {
     <section
       id="campus"
       ref={containerRef}
-      className="relative bg-forest-950 text-ivory h-[600vh]"
+      className="relative bg-forest-950 text-ivory h-[360vh]"
     >
       {/* Background Architectural Texture Overlay */}
       <div className="absolute inset-0 opacity-10 pointer-events-none bg-[radial-gradient(#C5A880_1px,transparent_1px)] [background-size:24px_24px]" />
 
       {/* Sticky Viewport Container: Stays fixed while the user scrolls down through all 6 scenes */}
-      <div className="sticky top-0 h-screen w-full flex flex-col justify-between py-8 sm:py-10 lg:py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto overflow-hidden z-10 select-none">
+      <div className="sticky top-0 h-svh w-full flex flex-col justify-between pt-[4.25rem] pb-4 sm:pt-20 sm:pb-6 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto overflow-hidden z-10 select-none">
         
         {/* Section Header (Fixed Top) */}
-        <div className="w-full border-b border-forest-800/80 pb-4 sm:pb-5">
+        <div className="w-full border-b border-forest-800/80 pb-2 sm:pb-3">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
               <div className="inline-flex items-center gap-2 mb-1.5">
@@ -50,22 +50,22 @@ export default function CampusExperience() {
                   Campus & Environment
                 </span>
               </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-serif font-bold text-ivory leading-tight">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-serif font-bold text-ivory leading-tight">
                 More Than a School
               </h2>
             </div>
 
-            <p className="font-serif italic text-xs sm:text-sm text-gold-200/80 max-w-md text-left sm:text-right">
+            <p className="[@media(max-height:760px)]:hidden font-serif italic text-xs sm:text-sm text-gold-200/80 max-w-md text-left sm:text-right">
               “Every space at GIS is designed to encourage curiosity, collaboration, creativity, and confidence.”
             </p>
           </div>
         </div>
 
         {/* Central Stage: Left Image + Right Content */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center my-auto w-full py-4 sm:py-6">
+        <div className="grid flex-1 min-h-0 grid-cols-1 grid-rows-[minmax(0,1fr)_auto] md:grid-rows-1 md:grid-cols-12 gap-3 md:gap-6 lg:gap-9 items-center w-full py-3 md:py-5">
           
           {/* LEFT: Large School Image with Cinematic Blur & Zoom Crossfade */}
-          <div className="lg:col-span-7 relative h-56 sm:h-80 md:h-96 lg:h-[420px] xl:h-[460px] rounded-2xl overflow-hidden shadow-photo-frame border border-gold-500/25 bg-forest-900/90">
+          <div className="md:col-span-7 relative h-full max-h-64 md:max-h-[min(48svh,23rem)] rounded-2xl overflow-hidden shadow-photo-frame border border-gold-500/25 bg-forest-900/90">
             <AnimatePresence mode="wait">
               <motion.div
                 key={`img-${activeSpace.id}`}
@@ -107,11 +107,11 @@ export default function CampusExperience() {
           </div>
 
           {/* RIGHT: Fixed Physical Information Panel with Smooth Vertical Content Transitions */}
-          <div className="lg:col-span-5 relative flex flex-col justify-center min-h-[260px] sm:min-h-[300px]">
+          <div className="md:col-span-5 relative flex flex-col justify-center min-h-0 max-h-[52svh] md:max-h-full">
             <AnimatePresence mode="wait">
               <motion.div
                 key={`content-${activeSpace.id}`}
-                className="w-full bg-forest-900/80 rounded-2xl p-6 sm:p-8 border border-gold-500/20 backdrop-blur-md shadow-editorial"
+                className="w-full bg-forest-900/80 rounded-2xl overflow-y-auto p-3.5 lg:p-6 border border-gold-500/20 backdrop-blur-md shadow-editorial"
                 initial={{ opacity: 0, y: 18 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -18 }}
@@ -123,17 +123,17 @@ export default function CampusExperience() {
                 </div>
 
                 {/* Scene Title */}
-                <h3 className="text-2xl sm:text-3xl font-serif font-bold text-ivory mb-3 leading-snug">
+                <h3 className="text-lg lg:text-2xl font-serif font-bold text-ivory mb-2 leading-snug">
                   {activeSpace.title}
                 </h3>
 
                 {/* Description */}
-                <p className="text-ivory/85 text-xs sm:text-sm lg:text-base leading-relaxed mb-5 font-normal">
+                <p className="text-ivory/85 text-xs sm:text-sm leading-relaxed mb-3 font-normal">
                   {activeSpace.description}
                 </p>
 
                 {/* Architectural Highlights */}
-                <div className="space-y-2 pt-4 border-t border-forest-800/80">
+                <div className="space-y-1.5 pt-3 border-t border-forest-800/80">
                   {activeSpace.highlights.map((highlight, hIdx) => (
                     <div key={hIdx} className="flex items-start gap-2.5 text-xs text-ivory/75">
                       <CheckCircle2 className="w-3.5 h-3.5 text-gold-400 flex-shrink-0 mt-0.5" />
@@ -148,7 +148,7 @@ export default function CampusExperience() {
         </div>
 
         {/* Bottom Status & Non-Clickable Scroll Progress Indicator */}
-        <div className="w-full pt-4 border-t border-forest-800/80 flex items-center justify-between text-xs text-ivory/70">
+        <div className="w-full pt-2 pr-12 lg:pr-64 border-t border-forest-800/80 flex items-center justify-between text-xs text-ivory/70">
           
           {/* Active Scene Counter */}
           <div className="flex items-center gap-2 font-mono">
@@ -174,7 +174,7 @@ export default function CampusExperience() {
           </div>
 
           {/* Scroll Cue (Non-clickable guidance) */}
-          <div className="flex items-center gap-1.5 text-gold-300/80 text-[11px] uppercase tracking-wider">
+          <div className="hidden sm:flex items-center gap-1.5 text-gold-300/80 text-[11px] uppercase tracking-wider">
             <span>Scroll to navigate</span>
             <ChevronDown className="w-3.5 h-3.5 animate-bounce text-gold-400" />
           </div>

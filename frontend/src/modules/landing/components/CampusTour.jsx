@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Minus, Plus, RotateCcw, Footprints, Map, ChevronUp, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { walkStops } from './campusWalk';
 
-const outside = ['Overview', 'Courtyard', 'Entrance', 'Arrival', 'Admissions court', 'Bus plaza', 'Hills', 'Track', 'Dehradun'];
+const outside = ['Overview', 'Courtyard', 'Pond', 'Entrance', 'Arrival', 'Admissions court', 'Bus plaza', 'Hills', 'Track', 'Dehradun', 'Street', 'Market', 'Junction', 'Parking', 'Skyline'];
 const directions = [
   ['w', 'Forward', ChevronUp], ['a', 'Left', ChevronLeft],
   ['s', 'Backward', ChevronDown], ['d', 'Right', ChevronRight],
@@ -15,6 +15,15 @@ export default function CampusTour({ onClose }) {
   const [status, setStatus] = useState('loading');
   const [roomStatus, setRoomStatus] = useState(null);
   const [view, setView] = useState('Courtyard');
+  const [clock,setClock] = useState('');
+  const [conditions,setConditions] = useState(()=>({
+    mode:'Live',weather:'Auto',paused:window.matchMedia('(prefers-reduced-motion: reduce)').matches,
+  }));
+  function change(patch) {
+    const next={...conditions,...patch};
+    setConditions(next);
+    viewer.current.setConditions(next);
+  }
   const walking = walkStops.includes(view);
   const stops = walking ? walkStops : outside;
 
@@ -26,7 +35,7 @@ export default function CampusTour({ onClose }) {
     let closed = false;
     import('./campusViewer').then(({ createViewer }) => {
       if (closed) return;
-      viewer.current = createViewer(canvas.current, setStatus, setRoomStatus);
+      viewer.current = createViewer(canvas.current, setStatus, setRoomStatus, setClock);
     }).catch(() => { if (!closed) setStatus('failed'); });
 
     return () => {
@@ -68,6 +77,32 @@ export default function CampusTour({ onClose }) {
           className="absolute left-3 top-[4.4rem] rounded bg-black/60 px-2 py-1 text-[11px] text-white hover:underline">
           © OpenStreetMap contributors
         </a>
+        <a href="/landscape/credits.txt" target="_blank" rel="noreferrer"
+          className="absolute left-3 top-[5.9rem] rounded bg-black/60 px-2 py-1 text-[11px] text-white hover:underline">
+          Copernicus DEM · Credits
+        </a>
+        <details className="absolute left-3 top-32 rounded-2xl bg-[#07382e]/95 text-white text-xs shadow-lg">
+          <summary className="cursor-pointer px-4 py-3 font-semibold tabular-nums">
+            {conditions.mode} · {clock} IST
+          </summary>
+          <div className="grid gap-3 px-4 pb-4 w-56">
+            <label className="flex items-center justify-between">Dehradun
+              <select aria-label="Dehradun time" className="rounded-lg bg-white text-[#07382e] p-2" value={conditions.mode}
+                onChange={e=>change({mode:e.target.value})}>
+                {['Live','Day','Sunset','Night'].map(v=><option key={v}>{v}</option>)}
+              </select>
+            </label>
+            <label className="flex items-center justify-between">Weather
+              <select aria-label="Weather" className="rounded-lg bg-white text-[#07382e] p-2" value={conditions.weather}
+                onChange={e=>change({weather:e.target.value})}>
+                {['Auto','Clear','Cloudy','Rain'].map(v=><option key={v}>{v}</option>)}
+              </select>
+            </label>
+            <button className="rounded-full bg-[#f4e8cf] text-[#07382e] py-2 font-semibold"
+              onClick={()=>change({paused:!conditions.paused})}>{conditions.paused?'Resume motion':'Pause motion'}</button>
+            <span className="text-white/80">Local sunlight · Simulated weather</span>
+          </div>
+        </details>
         <button onClick={() => select(walking ? 'Overview' : view === 'Admissions court' ? 'Admissions' : 'Student entry')}
           className="absolute right-4 top-4 flex items-center gap-2 rounded-full bg-[#f4e8cf] px-4 py-3 text-sm text-[#07382e] font-semibold shadow-lg">
           {walking ? <><Map size={17}/> Outside</> : <><Footprints size={17}/> Walk</>}
@@ -100,7 +135,7 @@ export default function CampusTour({ onClose }) {
           <div className="hidden lg:flex rounded-full bg-[#07382e] p-1 shadow-xl">
             {stops.map(name => (
               <button key={name} aria-pressed={view === name} onClick={() => select(name)}
-                className="rounded-full px-4 py-3 text-sm text-white aria-pressed:bg-[#f4e8cf] aria-pressed:text-[#07382e]">{name}</button>
+                className="rounded-full whitespace-nowrap px-1.5 xl:px-3 py-3 text-sm text-white aria-pressed:bg-[#f4e8cf] aria-pressed:text-[#07382e]">{name}</button>
             ))}
           </div>
         </div>

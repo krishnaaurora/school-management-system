@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 
 /* ─────────────────────────────────────────────────────
    What Makes Greenfield Special?
-   6 full-bleed image cards in a Bento-style grid.
+   Six photo cards in a responsive grid.
    Each card shows only the image at rest.
    On hover → image blurs + dark overlay slides up
    revealing the title, tag, and description.
@@ -17,7 +17,6 @@ const FEATURES = [
     desc: 'Nurturing intellectual depth, physical vitality, artistic expression, and ethical character in equal measure.',
     image: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?q=80&w=1200&auto=format&fit=crop',
     alt: 'Students collaborating in a vibrant classroom seminar',
-    span: 'md:col-span-7',
   },
   {
     id: 'digital',
@@ -26,7 +25,6 @@ const FEATURES = [
     desc: 'Interactive panels, collaborative tablets, and digital repositories that elevate conceptual mastery for every learner.',
     image: 'https://images.unsplash.com/photo-1588702547919-26089e690ecc?q=80&w=1000&auto=format&fit=crop',
     alt: 'Students using digital smart boards and laptops in modern classroom',
-    span: 'md:col-span-5',
   },
   {
     id: 'stem',
@@ -35,7 +33,6 @@ const FEATURES = [
     desc: 'Hands-on scientific inquiry, design thinking, and computational literacy integrated across all grade levels.',
     image: 'https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?q=80&w=1000&auto=format&fit=crop',
     alt: 'Students programming and testing robotics kits in the STEM lab',
-    span: 'md:col-span-5',
   },
   {
     id: 'growth',
@@ -44,7 +41,6 @@ const FEATURES = [
     desc: 'Individualized mentoring pathways that honor distinct learning styles and personal passions.',
     image: 'https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?q=80&w=800&auto=format&fit=crop',
     alt: 'Teacher mentoring a student one-on-one in a quiet study space',
-    span: 'md:col-span-4',
   },
   {
     id: 'values',
@@ -53,7 +49,6 @@ const FEATURES = [
     desc: 'Developing leadership, empathy, teamwork, and lasting social responsibility through service learning.',
     image: 'https://images.unsplash.com/photo-1529390079861-591de354faf5?q=80&w=800&auto=format&fit=crop',
     alt: 'Students engaged in community service and outdoor leadership activity',
-    span: 'md:col-span-3',
   },
   {
     id: 'sports',
@@ -62,16 +57,13 @@ const FEATURES = [
     desc: 'Olympic-standard facilities for athletics, swimming, basketball, music ensembles, drama, debate, and Model UN.',
     image: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=1200&auto=format&fit=crop',
     alt: 'Students competing in a school sports tournament on athletic turf',
-    span: 'md:col-span-12',
-    wide: true,
   },
 ];
 
 function FeatureCard({ feature, index }) {
   return (
     <motion.div
-      className={`relative rounded-2xl overflow-hidden cursor-pointer group shadow-sm hover:shadow-editorial transition-shadow duration-300 ${feature.span}`}
-      style={{ aspectRatio: feature.wide ? '21 / 7' : '4 / 3' }}
+      className="relative h-60 md:h-64 lg:h-72 rounded-2xl overflow-hidden cursor-pointer group shadow-sm hover:shadow-editorial transition-shadow duration-300"
       initial={{ opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px' }}
@@ -105,7 +97,7 @@ function FeatureCard({ feature, index }) {
       <motion.div
         className="absolute inset-0 flex flex-col justify-end
                    bg-gradient-to-t from-forest-950/98 via-forest-950/85 to-forest-950/30
-                   px-5 pb-6 pt-10"
+                   px-5 py-4"
         initial={{ opacity: 0, y: 20 }}
         whileHover={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
@@ -118,7 +110,7 @@ function FeatureCard({ feature, index }) {
         </span>
 
         {/* Title */}
-        <h3 className="font-serif text-lg sm:text-xl font-bold text-ivory leading-snug mb-1.5">
+        <h3 className="font-serif text-base sm:text-lg font-bold text-ivory leading-snug mb-1.5">
           {feature.title}
         </h3>
 
@@ -136,11 +128,11 @@ function FeatureCard({ feature, index }) {
 
 export default function SpecialFeatures() {
   return (
-    <section id="features" className="py-20 lg:py-28 bg-ivory-dark/70 border-t border-ivory-border relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="features" className="py-12 sm:py-14 lg:py-16 scroll-mt-14 bg-ivory-dark/70 border-t border-ivory-border relative">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 lg:mb-18 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-7 lg:mb-9 gap-6">
           <div className="max-w-2xl">
             <div className="inline-flex items-center gap-2 mb-3">
               <span className="w-6 h-[1.5px] bg-gold-600" />
@@ -148,7 +140,7 @@ export default function SpecialFeatures() {
                 Distinctive Strengths
               </span>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-forest-950 leading-tight">
+            <h2 className="text-[1.65rem] sm:text-3xl lg:text-4xl font-serif font-bold text-forest-950 leading-tight">
               What Makes Greenfield Special?
             </h2>
           </div>
@@ -158,7 +150,7 @@ export default function SpecialFeatures() {
         </div>
 
         {/* Bento Image Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-4 lg:gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-5">
           {FEATURES.map((feature, i) => (
             <FeatureCard key={feature.id} feature={feature} index={i} />
           ))}

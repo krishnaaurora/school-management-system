@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { 
   Calendar, Clock, Sparkles, AlertTriangle, CheckCircle2, 
@@ -7,7 +7,7 @@ import {
   MapPin, Check, X, Bot, Zap, ArrowLeftRight, Layers, Sliders,
   HelpCircle, Info, Search, ChevronDown
 } from 'lucide-react';
-import { TEACHERS_LIST } from '../../../../data/adminData';
+import { adminApi } from '../../api';
 
 // Standard Period Schedule Configuration
 export const PERIOD_SLOTS = [
@@ -218,16 +218,23 @@ export default function TimetableMatrixModule() {
     studentsCount: 38
   });
   const [mentorSearch, setMentorSearch] = useState('');
+  const [teachersList, setTeachersList] = useState([]);
+
+  useEffect(() => {
+    adminApi.getTeachers().then((res) => {
+      if (Array.isArray(res?.data)) setTeachersList(res.data);
+    }).catch(() => {});
+  }, []);
 
   const filteredMentors = useMemo(() => {
-    if (!mentorSearch.trim()) return TEACHERS_LIST;
+    if (!mentorSearch.trim()) return teachersList;
     const q = mentorSearch.toLowerCase();
-    return TEACHERS_LIST.filter(t => 
-      t.name.toLowerCase().includes(q) || 
-      t.department.toLowerCase().includes(q) || 
-      t.subject.toLowerCase().includes(q)
+    return teachersList.filter(t => 
+      (t.name || '').toLowerCase().includes(q) || 
+      (t.department || '').toLowerCase().includes(q) || 
+      (t.subject || '').toLowerCase().includes(q)
     );
-  }, [mentorSearch]);
+  }, [mentorSearch, teachersList]);
 
   const showToast = (message, type = 'success') => {
     setActiveToast({ message, type });
@@ -386,13 +393,13 @@ export default function TimetableMatrixModule() {
     const subject = currentSubject || 'Mathematics';
     
     // Find all qualified teachers for this subject
-    const qualifiedTeachers = TEACHERS_LIST.filter(t => 
-      t.subject.toLowerCase().includes(subject.toLowerCase()) || 
-      t.department.toLowerCase().includes(subject.toLowerCase())
+    const qualifiedTeachers = teachersList.filter(t => 
+      (t.subject || '').toLowerCase().includes(subject.toLowerCase()) || 
+      (t.department || '').toLowerCase().includes(subject.toLowerCase())
     );
 
     // Score teachers based on availability in this slot and across the week
-    const candidates = (qualifiedTeachers.length > 0 ? qualifiedTeachers : TEACHERS_LIST).map(teacher => {
+    const candidates = (qualifiedTeachers.length > 0 ? qualifiedTeachers : teachersList).map(teacher => {
       const avail = validateTeacherAvailability(teacher.name, day, periodIndex, classId);
       let score = 100;
       let strategicBenefit = '';
@@ -1053,6 +1060,7 @@ export default function TimetableMatrixModule() {
         {slotEditorModal && (
           <SlotEditorModal
             modalData={slotEditorModal}
+            teachersList={teachersList}
             classSections={classSections}
             allTimetableData={timetableData}
             onClose={() => setSlotEditorModal(null)}
@@ -1445,6 +1453,7 @@ function SlotCell({ slot, classId, day, periodIndex, conflict, onEdit, onClear }
 // ── COMPONENT: SLOT EDITOR & AI SUGGESTION MODAL ──
 function SlotEditorModal({
   modalData,
+  teachersList = [],
   classSections,
   allTimetableData,
   onClose,
@@ -1468,14 +1477,14 @@ function SlotEditorModal({
 
   // Filtered teachers for slot editor
   const filteredSlotTeachers = useMemo(() => {
-    if (!teacherSearchQuery.trim()) return TEACHERS_LIST;
+    if (!teacherSearchQuery.trim()) return teachersList;
     const q = teacherSearchQuery.toLowerCase();
-    return TEACHERS_LIST.filter(t => 
-      t.name.toLowerCase().includes(q) || 
-      t.department.toLowerCase().includes(q) || 
-      t.subject.toLowerCase().includes(q)
+    return teachersList.filter(t => 
+      (t.name || '').toLowerCase().includes(q) || 
+      (t.department || '').toLowerCase().includes(q) || 
+      (t.subject || '').toLowerCase().includes(q)
     );
-  }, [teacherSearchQuery]);
+  }, [teacherSearchQuery, teachersList]);
 
   // Proactive AI Suggestion for this specific slot
   const aiSuggestion = useMemo(() => {
@@ -1484,7 +1493,7 @@ function SlotEditorModal({
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    const teacherObj = TEACHERS_LIST.find(t => t.name === selectedTeacher);
+    const teacherObj = teachersList.find(t => t.name === selectedTeacher);
     onSave({
       subject: selectedSubject,
       teacherName: selectedTeacher,

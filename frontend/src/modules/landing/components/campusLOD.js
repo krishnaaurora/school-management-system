@@ -55,6 +55,7 @@ export function campusLOD(root) {
       material.flatShading = false;
       far = new InstancedMesh(geometry, material, mesh.count);
       far.applyMatrix4(mesh.matrix);
+      far.name = 'Canopy fallback';
       far.castShadow = far.receiveShadow = true;
       far.boundingSphere = mesh.boundingSphere.clone();
       far.boundingSphere.radius *= 1.2;

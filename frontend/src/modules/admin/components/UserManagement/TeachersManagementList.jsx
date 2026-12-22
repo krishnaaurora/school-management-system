@@ -4,7 +4,6 @@ import {
   UserX, UserCheck, Key, Shield, Building2, BookOpen 
 } from 'lucide-react';
 import { adminApi } from '../../api';
-import { TEACHERS_LIST } from '../../../../data/adminData';
 
 export default function TeachersManagementList({ 
   onRegisterNew, 
@@ -13,7 +12,7 @@ export default function TeachersManagementList({
   onResetPassword,
   showToast 
 }) {
-  const [teachers, setTeachers] = useState(TEACHERS_LIST || []);
+  const [teachers, setTeachers] = useState([]);
   const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState('');
   const [departmentFilter, setDepartmentFilter] = useState('All');
@@ -28,45 +27,10 @@ export default function TeachersManagementList({
         department: departmentFilter !== 'All' ? departmentFilter : undefined,
         status: statusFilter !== 'All' ? statusFilter : undefined,
       });
-      if (res && res.data && Array.isArray(res.data) && res.data.length > 0) {
-        setTeachers(res.data);
-      } else {
-        // Apply client side filters on TEACHERS_LIST if backend returned empty
-        let filtered = [...TEACHERS_LIST];
-        if (search.trim()) {
-          const q = search.trim().toLowerCase();
-          filtered = filtered.filter(t => 
-            (t.name || `${t.firstName} ${t.lastName}`).toLowerCase().includes(q) ||
-            (t.email || '').toLowerCase().includes(q) ||
-            (t.id || '').toLowerCase().includes(q)
-          );
-        }
-        if (departmentFilter !== 'All') {
-          filtered = filtered.filter(t => t.department === departmentFilter);
-        }
-        if (statusFilter !== 'All') {
-          filtered = filtered.filter(t => (t.status || 'ACTIVE').toUpperCase() === statusFilter.toUpperCase());
-        }
-        setTeachers(filtered);
-      }
+      setTeachers(Array.isArray(res?.data) ? res.data : []);
     } catch (err) {
-      console.warn('Backend API offline, using local directory data:', err);
-      let filtered = [...TEACHERS_LIST];
-      if (search.trim()) {
-        const q = search.trim().toLowerCase();
-        filtered = filtered.filter(t => 
-          (t.name || `${t.firstName} ${t.lastName}`).toLowerCase().includes(q) ||
-          (t.email || '').toLowerCase().includes(q) ||
-          (t.id || '').toLowerCase().includes(q)
-        );
-      }
-      if (departmentFilter !== 'All') {
-        filtered = filtered.filter(t => t.department === departmentFilter);
-      }
-      if (statusFilter !== 'All') {
-        filtered = filtered.filter(t => (t.status || 'ACTIVE').toUpperCase() === statusFilter.toUpperCase());
-      }
-      setTeachers(filtered);
+      console.warn('Failed to fetch teachers:', err);
+      setTeachers([]);
     } finally {
       setLoading(false);
     }

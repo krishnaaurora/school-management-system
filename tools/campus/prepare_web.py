@@ -6,6 +6,7 @@ from mathutils import Vector
 s=bpy.context.scene
 bpy.ops.object.select_all(action='DESELECT')
 for m in bpy.data.materials:
+ if m.name.startswith(('District ','Street Campus ')):continue
  if m.name in ['GIS official crest','Hero shield']:continue
  m.use_nodes=True
  t=m.node_tree;t.nodes.clear()
@@ -46,6 +47,8 @@ sets = {'Campus':[], 'Classrooms':[], 'Reception':[]}
 furniture = {'Back','Brochure','Computer','Countertop','Screen','Seat','Reception desk','Wood slat'}
 zones = {ob.name: c.name[:2] for c in bpy.data.collections for ob in c.objects}
 for o in list(s.objects):
+    if o.name.startswith(('District ','Street Campus ')):
+        continue
     if o.name.startswith(('Granite mountains','Pasture','Distant ridge','Forested ridge')):
         o.modifiers.clear()
     if o.type not in ['MESH','FONT']:

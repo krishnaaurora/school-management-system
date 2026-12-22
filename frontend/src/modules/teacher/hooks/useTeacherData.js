@@ -1,39 +1,54 @@
 import { useState, useEffect } from 'react';
-import {
-  TEACHER_PROFILE_DATA,
-  TEACHER_TODAY_TIMETABLE,
-  CLASS_STUDENTS_ROSTER,
-  INITIAL_TEACHER_LEAVES,
-  TEACHER_NOTIFICATIONS,
-} from '../../../data/teacherData';
 import { teacherApi } from '../api';
 
+function getInitialTeacherProfile() {
+  try {
+    const stored = localStorage.getItem('gis_user');
+    if (stored) {
+      const parsed = JSON.parse(stored);
+      return {
+        id: parsed.profileId || parsed.id || '',
+        name: parsed.name || '',
+        email: parsed.email || '',
+        department: parsed.department || '',
+        subject: parsed.subject || '',
+        role: parsed.role_title || parsed.role || 'TEACHER',
+      };
+    }
+  } catch {}
+  return { id: '', name: '', email: '', department: '', subject: '', role: 'TEACHER' };
+}
+
 export function useTeacherData() {
-  const [profile, setProfile] = useState(TEACHER_PROFILE_DATA);
-  const [timetable, setTimetable] = useState(TEACHER_TODAY_TIMETABLE);
-  const [studentsRoster, setStudentsRoster] = useState(CLASS_STUDENTS_ROSTER);
-  const [leaves, setLeaves] = useState(INITIAL_TEACHER_LEAVES);
-  const [notifications, setNotifications] = useState(TEACHER_NOTIFICATIONS);
+  const [profile, setProfile] = useState(getInitialTeacherProfile);
+  const [timetable, setTimetable] = useState([]);
+  const [studentsRoster, setStudentsRoster] = useState({});
+  const [leaves, setLeaves] = useState([]);
+  const [notifications, setNotifications] = useState([]);
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    try {
-      const stored = localStorage.getItem('gis_user');
-      if (stored) {
-        const parsed = JSON.parse(stored);
-        if (parsed && (parsed.role === 'TEACHER' || parsed.email?.includes('teacher') || parsed.email?.includes('rajesh') || parsed.email?.includes('gisedu'))) {
-          setProfile(prev => ({
-            ...prev,
-            ...parsed,
-            name: parsed.name || prev.name,
-            email: parsed.email || prev.email,
-            department: parsed.department || prev.department,
-            role: parsed.role_title || parsed.role || prev.role,
-            id: parsed.id || parsed.profileId || prev.id,
-          }));
+    let active = true;
+    const loadTeacherData = async () => {
+      setLoading(true);
+      try {
+        const [ttRes, leavesRes] = await Promise.allSettled([
+          teacherApi.getTimetable(),
+          teacherApi.getLeaves(),
+        ]);
+        if (!active) return;
+        if (ttRes.status === 'fulfilled' && Array.isArray(ttRes.value?.data)) {
+          setTimetable(ttRes.value.data);
         }
+        if (leavesRes.status === 'fulfilled' && Array.isArray(leavesRes.value?.data)) {
+          setLeaves(leavesRes.value.data);
+        }
+      } finally {
+        if (active) setLoading(false);
       }
-    } catch {}
+    };
+    loadTeacherData();
+    return () => { active = false; };
   }, []);
 
   // Submit leave request and automatically compute affected periods

@@ -4,7 +4,6 @@ import {
   UserX, UserCheck, Key, GraduationCap, BookOpen 
 } from 'lucide-react';
 import { adminApi } from '../../api';
-import { STUDENTS_LIST } from '../../../../data/adminData';
 
 export default function StudentsManagementList({ 
   onRegisterNew, 
@@ -13,7 +12,7 @@ export default function StudentsManagementList({
   onResetPassword,
   showToast 
 }) {
-  const [students, setStudents] = useState(STUDENTS_LIST || []);
+  const [students, setStudents] = useState([]);
   const [loading, setLoading] = useState(false);
   const [search, setSearch] = useState('');
   const [classFilter, setClassFilter] = useState('All');
@@ -28,44 +27,10 @@ export default function StudentsManagementList({
         class_name: classFilter !== 'All' ? classFilter : undefined,
         status: statusFilter !== 'All' ? statusFilter : undefined,
       });
-      if (res && res.data && Array.isArray(res.data) && res.data.length > 0) {
-        setStudents(res.data);
-      } else {
-        let filtered = [...STUDENTS_LIST];
-        if (search.trim()) {
-          const q = search.trim().toLowerCase();
-          filtered = filtered.filter(s => 
-            (s.name || `${s.firstName} ${s.lastName}`).toLowerCase().includes(q) ||
-            (s.email || '').toLowerCase().includes(q) ||
-            (s.id || '').toLowerCase().includes(q)
-          );
-        }
-        if (classFilter !== 'All') {
-          filtered = filtered.filter(s => s.grade === classFilter || s.class === classFilter);
-        }
-        if (statusFilter !== 'All') {
-          filtered = filtered.filter(s => (s.status || 'ACTIVE').toUpperCase() === statusFilter.toUpperCase());
-        }
-        setStudents(filtered);
-      }
+      setStudents(Array.isArray(res?.data) ? res.data : []);
     } catch (err) {
-      console.warn('Backend API offline, using local roster data:', err);
-      let filtered = [...STUDENTS_LIST];
-      if (search.trim()) {
-        const q = search.trim().toLowerCase();
-        filtered = filtered.filter(s => 
-          (s.name || `${s.firstName} ${s.lastName}`).toLowerCase().includes(q) ||
-          (s.email || '').toLowerCase().includes(q) ||
-          (s.id || '').toLowerCase().includes(q)
-        );
-      }
-      if (classFilter !== 'All') {
-        filtered = filtered.filter(s => s.grade === classFilter || s.class === classFilter);
-      }
-      if (statusFilter !== 'All') {
-        filtered = filtered.filter(s => (s.status || 'ACTIVE').toUpperCase() === statusFilter.toUpperCase());
-      }
-      setStudents(filtered);
+      console.warn('Failed to fetch students:', err);
+      setStudents([]);
     } finally {
       setLoading(false);
     }

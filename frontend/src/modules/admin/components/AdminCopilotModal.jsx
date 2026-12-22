@@ -7,7 +7,7 @@ import {
 } from 'lucide-react';
 import GisEmblem from '../../../components/ui/GisEmblem';
 import GisAiAssistantLogo from '../../../components/ui/GisAiAssistantLogo';
-import { AI_SAMPLE_QUERIES } from '../../../data/adminData';
+import ApiClient from '../../../services/apiClient';
 
 export default function AdminCopilotModal({ isOpen, onClose, onNavigateTab }) {
   const [messages, setMessages] = useState([
@@ -34,7 +34,7 @@ export default function AdminCopilotModal({ isOpen, onClose, onNavigateTab }) {
     "How do I register a new teacher?",
   ];
 
-  const handleSend = (textToSend) => {
+  const handleSend = async (textToSend) => {
     const q = textToSend || inputQuery;
     if (!q.trim()) return;
 
@@ -49,33 +49,31 @@ export default function AdminCopilotModal({ isOpen, onClose, onNavigateTab }) {
     setInputQuery('');
     setLoading(true);
 
-    setTimeout(() => {
-      // Find matching query response
-      const matched = AI_SAMPLE_QUERIES.find((item) =>
-        item.query.toLowerCase().includes(q.toLowerCase().slice(0, 8)) ||
-        q.toLowerCase().includes(item.query.toLowerCase().slice(0, 8))
-      );
-
-      let responseText = matched
-        ? matched.answer
-        : `Verified Institutional Record: Query '${q}' processed across 68 active faculty members and 1,248 enrolled students. Timetable, attendance, and institutional security records are in optimal status.`;
-
-      if (q.toLowerCase().includes('register') || q.toLowerCase().includes('provision')) {
-        responseText = "To register a new faculty member or student, navigate to the 'Registration' tab in the sidebar or click the '+ Registration' button in the top header. The system will automatically assign their @gisedu.in login and format their initial credentials.";
-      } else if (q.toLowerCase().includes('leave') || q.toLowerCase().includes('who is on leave')) {
-        responseText = "Tomorrow (October 3, 2026), 2 faculty members have pending leave requests: Ananya Sharma (Mathematics, 3 periods affected) and Vikram Sengupta (Science/Physics, 2 periods affected). AI substitute plans are ready with Rahul Verma, Priya Nair, and Suresh Menon recommended as optimal zero-conflict replacements.";
-      }
-
-      const botMsg = {
-        id: Date.now() + 1,
-        sender: 'bot',
-        text: responseText,
-        timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-      };
-
-      setMessages((prev) => [...prev, botMsg]);
+    try {
+      const res = await ApiClient.post('/ai/query', { query: q });
+      const responseText = res?.data?.answer || res?.answer || 'No response received from AI engine.';
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: Date.now() + 1,
+          sender: 'bot',
+          text: responseText,
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        },
+      ]);
+    } catch (err) {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: Date.now() + 1,
+          sender: 'bot',
+          text: 'Unable to reach the AI operations service. Please ensure the backend server is running.',
+          timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        },
+      ]);
+    } finally {
       setLoading(false);
-    }, 450);
+    }
   };
 
   const handleCopy = (id, text) => {

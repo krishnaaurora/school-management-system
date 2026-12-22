@@ -2,6 +2,12 @@ import { TextureLoader, RepeatWrapping, SRGBColorSpace } from 'three';
 
 // Project in metres, including across meshes joined during the web export.
 const surfaces = {
+  'Dressed kerbstone': ['brushed_concrete', 1.65, [1.22,1.19,1.14]],
+  'Limestone window ledges': ['brushed_concrete', 1.8, [1.52,1.43,1.32]],
+  'Street Cladding': ['brick_wall_001', 2.7, [2.33,2.65,3.15]],
+  'Street Road': ['clean_asphalt', 5.8, [.94, 1.09, 1.29]],
+  'Street wearing course': ['clean_asphalt', 5.8, [.94, 1.09, 1.29]],
+  'Street Pavers': ['rectangular_paving', 3.1, [1.03, 1.02, 1.01]],
   'Board formed concrete': ['brushed_concrete', 3.5, [1.12, 1.04, 0.91]],
   'Mineral roof': ['tarred_gravel', 4, [0.74, 0.75, 0.78]],
   'Smoked brick': ['brick_wall_001', 3.5, [1.07, 1.39, 1.87]],
@@ -17,7 +23,37 @@ export function landscapeTextures(draw) {
   const maps = new Map();
   const normals = new Map();
   const waiting = new Set();
+  const renderCoat = {value:null};
+  const stone = {value:null}, brick = {value:null}, plasterNormal = {value:null};
+  const districtAO = {value:null};
   let disposed = false;
+  loader.load('/landscape/district-ao.webp', map => {
+    if (disposed) return map.dispose();
+    districtAO.value = map;
+    draw();
+  });
+  const reflection = {value:null};
+  const slopes = {value:null};
+  loader.load('/landscape/pond-slopes.webp', map => {
+    if (disposed) return map.dispose();
+    map.wrapS=map.wrapT=RepeatWrapping;
+    slopes.value=map;
+    draw();
+  },undefined,()=>{});
+  loader.load('/landscape/pond-probe.webp', map => {
+    if (disposed) return map.dispose();
+    map.colorSpace=SRGBColorSpace;
+    reflection.value=map;
+    draw();
+  },undefined,()=>{});
+  const wear = {value:null};
+  const strength = {value:0};
+  loader.load('/landscape/wear.webp', map => {
+    if (disposed) return map.dispose();
+    wear.value = map;
+    strength.value = 1;
+    draw();
+  }, undefined, () => {});
   function apply(material) {
     const surface = surfaces[material.name];
     if (!surface) return;
@@ -31,19 +67,31 @@ export function landscapeTextures(draw) {
     material.normalMap = normals.get(id) ?? null;
     material.normalScale.setScalar(id === 'brick_wall_001' ? .55 : id === 'leafy_grass' ? .21 : .3);
     material.color.setRGB(...tint);
-    material.customProgramCacheKey = () => 'box-' + scale;
+    const weather = id==='clean_asphalt' || material.name==='Street Pavers';
+    material.customProgramCacheKey = () => 'box-' + scale + '-' + weather;
     material.onBeforeCompile = shader => {
+      shader.uniforms.wearMap = wear;
+      shader.uniforms.wearAmount = strength;
+      shader.uniforms.districtAO = districtAO;
       const header = 'varying vec3 sitePosition;\n';
       shader.vertexShader = header + shader.vertexShader.replace(
         '#include <project_vertex>', `#include <project_vertex>
         sitePosition = (modelMatrix * vec4(transformed,1.)).xyz;`);
-      shader.fragmentShader = header + shader.fragmentShader.replace(
+      shader.fragmentShader = header + 'uniform sampler2D districtAO, wearMap; uniform float wearAmount;\n' + shader.fragmentShader.replace(
         '#include <map_fragment>', `
           vec3 axis = abs(cross(dFdx(sitePosition), dFdy(sitePosition)));
           vec2 siteUV = axis.y > max(axis.x,axis.z) ? sitePosition.xz :
             vec2(axis.x > axis.z ? sitePosition.z : sitePosition.x, sitePosition.y);
           siteUV /= ${scale.toFixed(2)};
           diffuseColor *= texture2D(map, siteUV);
+          ${weather ? `
+            vec2 local=sitePosition.xz;
+            vec3 shade=texture2D(districtAO,.5+vec2(local.x,-local.y)/900.).rgb;
+            if(shade.r>0.) diffuseColor.rgb*=mix(1.,mix(shade.r,shade.b,.18),.8);
+            float wear=texture2D(wearMap,.5+vec2(local.x,-local.y)/576.).r;
+            float dust=texture2D(map,mat2(.8,.6,-.6,.8)*siteUV*.21).g;
+            diffuseColor.rgb*=mix(1.,(.04+wear*1.09)*(.76+1.35*dust),wearAmount);
+          ` : ''}
           // Three's normal and tangent-frame chunks must use the same projection.
           #ifdef USE_NORMALMAP
             #define vNormalMapUv siteUV
@@ -56,7 +104,7 @@ export function landscapeTextures(draw) {
     const base = '/landscape/' + id;
     const [tex, normal] = await Promise.all([
       loader.loadAsync(base + '.webp').catch(() => null),
-      loader.loadAsync(base + '-normal.webp').catch(() => null)
+      id === 'stone' ? null : loader.loadAsync(base + '-normal.webp').catch(() => null)
     ]);
     if (!tex || disposed) {
       tex?.dispose();
@@ -71,15 +119,25 @@ export function landscapeTextures(draw) {
     tex.wrapS = tex.wrapT = RepeatWrapping;
     tex.anisotropy = 2;
     maps.set(id, tex);
+    if (id === 'plaster') {
+      renderCoat.value = tex;
+      plasterNormal.value = normal;
+    }
+    if (id === 'stone') stone.value = tex;
+    if (id === 'brick_wall_001') brick.value = tex;
     for (const material of waiting) {
       if (surfaces[material.name][0] === id) apply(material);
     }
     draw();
   }
-  for (const id of new Set(Object.values(surfaces).map(([id]) => id))) loadSurface(id);
-  return { apply, dispose() {
+  for (const id of new Set(['plaster','stone',...Object.values(surfaces).map(([id]) => id)])) loadSurface(id);
+  return { apply, renderCoat, stone, brick, plasterNormal, districtAO, reflection, slopes, dispose() {
     disposed = true;
+    districtAO.value?.dispose();
+    reflection.value?.dispose();
+    slopes.value?.dispose();
     waiting.clear();
+    wear.value?.dispose();
     maps.forEach(map => map.dispose());
     normals.forEach(map => map.dispose());
   }};
@@ -111,19 +169,73 @@ const patterns = {
   wood: `
     diffuseColor.rgb *= .96 + .09*sin(177.*(pos.x+pos.z)+sin(pos.y*2.7)) + .045*sin(pos.y*17.);
   `,
-  water: `
-    diffuseColor.rgb *= 1.05 + .24*sin(pos.z*34. + 2.8*sin(pos.x*6.)) + .12*sin(15.*pos.x+pos.z);
-  `,
 };
+
+function pondSurface(mat,{reflection,slopes,solar}) {
+  mat.roughness=.18;
+  mat.metalness=.08;
+  mat.transparent=false;
+  mat.opacity=1;
+  mat.depthWrite=true;
+  mat.color.setRGB(.018,.083,.058);
+  mat.onBeforeCompile=shader=>{
+    shader.uniforms.pondSky=reflection;
+    shader.uniforms.sunVector=solar.direction;
+    shader.uniforms.night=solar.night;
+    shader.uniforms.pondSlopes=slopes;
+    const header='varying vec3 pondPoint;\n';
+    shader.vertexShader=header+shader.vertexShader.replace('#include <project_vertex>',`
+      #include <project_vertex>
+      pondPoint=(modelMatrix*vec4(transformed,1.)).xyz;
+    `);
+    shader.fragmentShader=header+`
+      uniform sampler2D pondSky;
+      uniform vec3 sunVector;
+      uniform float night;
+      uniform sampler2D pondSlopes;
+      // Packed camera faces (-Z,+X,+Z,-X,+Y) captured at the pond centre.
+      vec3 pondReflection(vec3 d){
+        vec3 a=abs(d);
+        vec2 uv,cell;
+        if(a.y>max(a.x,a.z)){uv=d.xz/a.y;cell=vec2(1.,0.);}
+        else if(a.z>a.x){
+          uv=vec2(-sign(d.z)*d.x,d.y)/a.z;
+          cell=vec2(d.z<0.?0.:2.,1.);
+        }else{
+          uv=vec2(sign(d.x)*d.z,d.y)/a.x;
+          cell=d.x>0.?vec2(1.,1.):vec2(0.);
+        }
+        return textureLod(pondSky,(cell+uv*.495+.5)/vec2(3.,2.),1.25).rgb;
+      }
+    `+shader.fragmentShader.replace('#include <opaque_fragment>',`
+      vec2 p=pondPoint.xz-vec2(4.,12.);
+      float rim=smoothstep(.61,1.,length(p/vec2(7.9,5.24)));
+      vec2 ripple=(texture2D(pondSlopes,p/8.).rg-.502)*.085;
+      ripple+=(texture2D(pondSlopes,mat2(.83,.55,-.55,.83)*p/3.7).rg-.502)*.038;
+      vec3 n=normalize(vec3(.55*ripple.x,1.,ripple.y));
+      vec3 view=normalize(cameraPosition-pondPoint);
+      vec3 ray=reflect(-view,n);
+      ray.xz+=p*.032;
+      ray.y=max(ray.y,.017);
+      vec3 reflected=pondReflection(ray);
+      float fresnel=.105+.67*pow(1.-clamp(dot(view,n),0.,1.),2.6);
+      vec3 bed=mix(vec3(.012,.061,.049),vec3(.086,.109,.048),rim);
+      float shine=pow(max(0.,dot(normalize(ray),sunVector)),320.);
+      outgoingLight=mix(.16*outgoingLight+.77*bed,reflected*vec3(.68,.8,.76),fresnel)+shine*vec3(2.,1.7,1.3);
+      outgoingLight*=1.-night*.91;
+      #include <opaque_fragment>
+    `);
+  };
+}
 
 export function detailMaterial(material, textures) {
   const name = material.name;
+  if (name==='Pond') return pondSurface(material,textures);
   const style = name.startsWith('Leaf') ? 'leaf' : {
     'Smoked brick': 'brick', 'Fired clay': 'brick', Sandstone: 'paving',
-    Meadow: 'meadow', Turf: 'meadow', 'Oiled oak': 'wood', Pond: 'water',
+    Meadow: 'meadow', Turf: 'meadow', 'Oiled oak': 'wood',
   }[name];
   if (name === 'Low iron glazing') material.depthWrite = false;
-  if (name === 'Pond') material.roughness = 0.16;
   if (/glass|glazing/i.test(name)) {
     material.metalness = 0.16;
     material.roughness = 0.12;

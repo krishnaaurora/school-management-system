@@ -67,11 +67,11 @@ export default function Contact({ onOpenAssistant }) {
   };
 
   return (
-    <section id="contact" className="py-20 lg:py-28 bg-ivory border-t border-ivory-border relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="contact" className="py-12 sm:py-14 lg:py-16 scroll-mt-14 bg-ivory border-t border-ivory-border relative">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="max-w-3xl mb-14 lg:mb-18">
+        <div className="max-w-3xl mb-7 lg:mb-9">
           <div className="inline-flex items-center gap-2 mb-3">
             <span className="w-6 h-[1.5px] bg-gold-600" />
             <span className="text-xs uppercase tracking-super-wide font-bold text-forest-800">
@@ -79,26 +79,26 @@ export default function Contact({ onOpenAssistant }) {
             </span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-forest-950 leading-tight mb-4">
+          <h2 className="text-[1.65rem] sm:text-3xl lg:text-4xl font-serif font-bold text-forest-950 leading-tight mb-4">
             Let's Start a Conversation
           </h2>
 
-          <p className="text-base sm:text-lg text-charcoal-700 leading-relaxed font-normal">
+          <p className="text-[15px] sm:text-base text-charcoal-700 leading-relaxed font-normal">
             Have a question about Greenfield International School? Our admissions and academic coordinators are here to assist you.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-9">
           
           {/* Left Side: Contact Information & Campus Logistics */}
           <div className="lg:col-span-5 flex flex-col justify-between">
             <div>
-              <div className="bg-forest-900 text-ivory rounded-2xl p-7 sm:p-9 border border-forest-950 shadow-editorial mb-6">
+              <div className="bg-forest-900 text-ivory rounded-2xl p-5 sm:p-7 border border-forest-950 shadow-editorial mb-6">
                 <div className="text-[11px] uppercase tracking-widest-plus text-gold-300 font-bold mb-4">
                   Contact GIS
                 </div>
 
-                <h3 className="font-serif text-2xl font-bold text-ivory mb-2">
+                <h3 className="font-serif text-xl font-bold text-ivory mb-2">
                   {SCHOOL_INFO.name}
                 </h3>
                 <p className="text-xs text-gold-200/90 italic font-serif mb-6">
@@ -164,14 +164,14 @@ export default function Contact({ onOpenAssistant }) {
 
           {/* Right Side: Validated Contact Form */}
           <div className="lg:col-span-7">
-            <div className="bg-white rounded-2xl p-7 sm:p-10 border border-ivory-border shadow-editorial">
+            <div className="bg-white rounded-2xl p-5 sm:p-7 border border-ivory-border shadow-editorial">
               
               {submitted ? (
                 <div className="text-center py-12 px-4">
                   <div className="w-14 h-14 rounded-full bg-forest-50 border border-forest-800/20 text-forest-800 flex items-center justify-center mx-auto mb-4">
                     <CheckCircle2 className="w-8 h-8 text-forest-700" />
                   </div>
-                  <h3 className="font-serif text-2xl font-bold text-forest-950 mb-2">
+                  <h3 className="font-serif text-xl font-bold text-forest-950 mb-2">
                     Message Received
                   </h3>
                   <p className="text-sm text-charcoal-600 max-w-md mx-auto mb-6">
@@ -185,7 +185,7 @@ export default function Contact({ onOpenAssistant }) {
                   </button>
                 </div>
               ) : (
-                <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                <form onSubmit={handleSubmit} noValidate className="space-y-4">
                   <div className="border-b border-ivory-border pb-3 mb-6">
                     <h3 className="font-serif text-xl font-bold text-forest-950">
                       Admissions & General Inquiry
@@ -207,7 +207,7 @@ export default function Contact({ onOpenAssistant }) {
                       value={formData.fullName}
                       onChange={handleChange}
                       placeholder="e.g. Anand Mahindra"
-                      className={`w-full px-4 py-3 text-sm bg-ivory/50 border rounded-lg focus:bg-white transition-all ${
+                      className={`w-full px-3.5 py-2.5 text-sm bg-ivory/50 border rounded-lg focus:bg-white transition-all ${
                         errors.fullName ? 'border-red-500 focus:border-red-500' : 'border-ivory-border focus:border-forest-700'
                       }`}
                     />
@@ -232,7 +232,7 @@ export default function Contact({ onOpenAssistant }) {
                         value={formData.email}
                         onChange={handleChange}
                         placeholder="parent@example.com"
-                        className={`w-full px-4 py-3 text-sm bg-ivory/50 border rounded-lg focus:bg-white transition-all ${
+                        className={`w-full px-3.5 py-2.5 text-sm bg-ivory/50 border rounded-lg focus:bg-white transition-all ${
                           errors.email ? 'border-red-500 focus:border-red-500' : 'border-ivory-border focus:border-forest-700'
                         }`}
                       />
@@ -255,7 +255,7 @@ export default function Contact({ onOpenAssistant }) {
                         value={formData.phone}
                         onChange={handleChange}
                         placeholder="+91 98765 43210"
-                        className={`w-full px-4 py-3 text-sm bg-ivory/50 border rounded-lg focus:bg-white transition-all ${
+                        className={`w-full px-3.5 py-2.5 text-sm bg-ivory/50 border rounded-lg focus:bg-white transition-all ${
                           errors.phone ? 'border-red-500 focus:border-red-500' : 'border-ivory-border focus:border-forest-700'
                         }`}
                       />
@@ -278,7 +278,7 @@ export default function Contact({ onOpenAssistant }) {
                       name="subject"
                       value={formData.subject}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 text-sm bg-ivory/50 border border-ivory-border rounded-lg focus:bg-white focus:border-forest-700 transition-all"
+                      className="w-full px-3.5 py-2.5 text-sm bg-ivory/50 border border-ivory-border rounded-lg focus:bg-white focus:border-forest-700 transition-all"
                     >
                       <option value="General Inquiry">General Inquiry</option>
                       <option value="Pre-Primary (Nursery - KG)">Pre-Primary Admissions (Nursery - KG)</option>
@@ -302,7 +302,7 @@ export default function Contact({ onOpenAssistant }) {
                       value={formData.message}
                       onChange={handleChange}
                       placeholder="Please share any questions regarding academic curriculum, admission deadlines, fee structures, or campus facilities..."
-                      className={`w-full px-4 py-3 text-sm bg-ivory/50 border rounded-lg focus:bg-white transition-all ${
+                      className={`w-full px-3.5 py-2.5 text-sm bg-ivory/50 border rounded-lg focus:bg-white transition-all ${
                         errors.message ? 'border-red-500 focus:border-red-500' : 'border-ivory-border focus:border-forest-700'
                       }`}
                     />
@@ -319,7 +319,7 @@ export default function Contact({ onOpenAssistant }) {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-8 py-3.5 text-xs uppercase tracking-widest font-bold text-ivory bg-forest-900 hover:bg-forest-800 disabled:bg-charcoal-400 rounded-md shadow-sm hover:shadow-subtle-elevated transition-all"
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3 text-xs uppercase tracking-widest font-bold text-ivory bg-forest-900 hover:bg-forest-800 disabled:bg-charcoal-400 rounded-md shadow-sm hover:shadow-subtle-elevated transition-all"
                     >
                       {loading ? (
                         <span>Transmitting...</span>

@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowRight, Box } from 'lucide-react';
 import { SCHOOL_INFO } from '../../../data/schoolData';
 
@@ -7,6 +7,13 @@ const ease = [0.22, 1, 0.36, 1];
 const TYPEWRITER_TEXT = 'WELCOME TO GREENFIELD INTERNATIONAL SCHOOL';
 
 export default function Hero({ onOpenTour }) {
+  const hero = useRef(null);
+  const reduceMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: hero, offset: ['start start', 'end start'] });
+  const backgroundY = useTransform(scrollYProgress, [0, 1], ['0%', '20%']);
+  const backgroundScale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
+  const contentY = useTransform(scrollYProgress, [0, 0.8], [0, -36]);
+  const contentOpacity = useTransform(scrollYProgress, [0, 0.36, 0.85], [1, 1, 0]);
   const [displayedText, setDisplayedText] = useState('');
   const [isTypingComplete, setIsTypingComplete] = useState(false);
 
@@ -29,16 +36,18 @@ export default function Hero({ onOpenTour }) {
   }, []);
 
   const scrollToAbout = () =>
-    document.querySelector('#about')?.scrollIntoView({ behavior: 'smooth' });
+    document.querySelector('#about')?.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth' });
 
   return (
     <section
+      ref={hero}
       id="hero"
-      className="relative min-h-screen flex flex-col items-center justify-center pt-28 sm:pt-32 lg:pt-36 pb-16 overflow-hidden bg-[#F8F5EF]"
+      className="relative min-h-screen flex flex-col items-center justify-center pt-24 sm:pt-28 pb-14 overflow-hidden bg-[#F8F5EF]"
     >
       {/* Background Campus Image - Crisp & Visible */}
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <img
+        <motion.img
+          style={reduceMotion ? undefined : { y: backgroundY, scale: backgroundScale }}
           src="/greenfield-campus-bg.jpg"
           alt="Greenfield International School Campus"
           className="w-full h-full object-cover object-center opacity-75"
@@ -64,10 +73,13 @@ export default function Hero({ onOpenTour }) {
       />
 
       {/* ── Centred composition ── */}
-      <div className="relative z-10 flex flex-col items-center text-center px-6 w-full max-w-2xl mx-auto my-auto">
+      <motion.div
+        style={reduceMotion ? undefined : { y: contentY, opacity: contentOpacity }}
+        className="relative z-10 flex flex-col items-center text-center px-6 w-full max-w-2xl mx-auto my-auto"
+      >
 
         {/* 1 ── ANIMATED EXACT GIS CREST LOGO ── */}
-        <div className="relative mb-5 sm:mb-7 flex items-center justify-center">
+        <div className="relative mb-5 sm:mb-6 flex items-center justify-center">
 
           {/* Ambient warm gold glow behind the crest */}
           <motion.div
@@ -139,7 +151,7 @@ export default function Hero({ onOpenTour }) {
 
             {/* Exact Logo Container with Circular Mask Draw & Multiply Blend */}
             <motion.div
-              className="relative w-[185px] h-[185px] sm:w-[220px] sm:h-[220px] md:w-[250px] md:h-[250px] rounded-full overflow-hidden select-none flex items-center justify-center shadow-2xl"
+              className="relative size-[164px] sm:size-[clamp(158px,34svh,218px)] rounded-full overflow-hidden select-none flex items-center justify-center shadow-2xl"
               initial={{
                 clipPath: 'circle(0% at 50% 50%)',
                 opacity: 0,
@@ -188,9 +200,9 @@ export default function Hero({ onOpenTour }) {
         </div>
 
         {/* 2 ── SCHOOL NAME — typewriter effect badge ── */}
-        <div className="mb-4 sm:mb-6 min-h-[2.25rem] flex items-center justify-center">
-          <div className="inline-flex items-center justify-center px-4 sm:px-6 py-1.5 sm:py-2 rounded-full bg-[#0D3B2E]/95 backdrop-blur-md border border-[#C5A880]/60 shadow-lg shadow-[#0D3B2E]/25">
-            <p className="text-[10px] xs:text-[11px] sm:text-xs md:text-sm font-sans font-bold tracking-[0.18em] sm:tracking-[0.24em] uppercase text-[#F8F5EF] inline-flex items-center justify-center whitespace-nowrap">
+        <div className="mb-4 sm:mb-5 min-h-[2.25rem] flex items-center justify-center">
+          <div className="inline-flex items-center justify-center px-3 sm:px-5 py-1.5 rounded-full bg-[#0D3B2E]/95 backdrop-blur-md border border-[#C5A880]/60 shadow-lg shadow-[#0D3B2E]/25">
+            <p className="text-[clamp(9px,2.6vw,11px)] sm:text-xs md:text-[13px] font-sans font-bold tracking-[0.1em] sm:tracking-[0.21em] uppercase text-[#F8F5EF] inline-flex items-center justify-center whitespace-nowrap">
               <span>{displayedText}</span>
               <motion.span
                 className="inline-block w-[2px] h-[1.1em] bg-[#C5A880] ml-1 sm:ml-1.5 align-middle"
@@ -206,9 +218,9 @@ export default function Hero({ onOpenTour }) {
         </div>
 
         {/* 3 ── HEADLINE — prominent headline with white 'Grow.' ── */}
-        <div className="overflow-hidden mb-3 sm:mb-4">
+        <div className="overflow-hidden mb-3">
           <motion.h1
-            className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-serif font-bold text-[#07241B] tracking-tight leading-[1.15] whitespace-nowrap drop-shadow-[0_2px_12px_rgba(255,255,255,0.95)]"
+            className="text-[clamp(21px,7vw,42px)] font-serif font-bold text-[#07241B] tracking-tight leading-[1.15] whitespace-nowrap drop-shadow-[0_2px_12px_rgba(255,255,255,0.95)]"
             initial={{ y: '105%', opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
             transition={{ duration: 0.75, ease, delay: 1.9 }}
@@ -224,19 +236,19 @@ export default function Hero({ onOpenTour }) {
           type="button"
           aria-haspopup="dialog"
           onClick={onOpenTour}
-          className="group mt-3 inline-flex items-center gap-3 rounded-full border border-[#DABA86] bg-[#09382D]/95 px-6 py-3.5 text-sm font-semibold text-white shadow-xl backdrop-blur-md transition hover:bg-[#124D3C] hover:shadow-[0_0_22px_#C5A88080] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
+          className="group mt-2 inline-flex items-center gap-2.5 rounded-full border border-[#DABA86] bg-[#09382D]/95 px-5 py-3 text-[13px] font-semibold text-white shadow-xl backdrop-blur-md transition hover:bg-[#124D3C] hover:shadow-[0_0_22px_#C5A88080] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4"
         >
-          <Box size={20} className="text-[#E4C58F] transition-transform motion-safe:group-hover:rotate-12" />
+          <Box size={18} className="text-[#E4C58F] transition-transform motion-safe:group-hover:rotate-12" />
           Explore Campus in 3D
-          <ArrowRight size={17} className="text-[#E4C58F] transition-transform motion-safe:group-hover:translate-x-1" />
+          <ArrowRight size={16} className="text-[#E4C58F] transition-transform motion-safe:group-hover:translate-x-1" />
         </button>
 
-      </div>
+      </motion.div>
 
       {/* Scroll cue (Minimal bouncing arrow) */}
       <motion.button
         onClick={scrollToAbout}
-        className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 flex items-center justify-center p-2
+        className="absolute bottom-2 sm:bottom-3 left-1/2 -translate-x-1/2 flex items-center justify-center p-2
                    text-[#8C5D14] hover:text-[#6B4408] transition-all focus:outline-none cursor-pointer group"
         aria-label="Scroll down"
         initial={{ opacity: 0 }}
