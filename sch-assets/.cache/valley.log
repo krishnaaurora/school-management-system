@@ -1,0 +1,26 @@
+00:10.281  blend            | Read blend: "C:\Users\krish\Desktop\SCH\Greenfield-Street-Finish.blend"
+C:\Users\krish\Desktop\SCH\school-management-system\tools\campus\valley_blender.py:176: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  garden.use_nodes=True
+[agent_3d] listening on 127.0.0.1:9875
+[D5] Initialize Addon...
+[D5] Registering Addon...
+[D5][REGISTER] Registering Material Serialization...
+[D5] Loaded startup prefs: {'use_live_sync': True, 'use_live_view': True}
+Linked garden sites 1676
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+22:44:01 | INFO: Starting glTF 2.0 export
+22:44:02 | INFO: Extracting primitive: Flowering pond margins
+22:44:02 | INFO: Primitives created: 1
+22:44:02 | INFO: Finished glTF 2.0 export in 1.1183645725250244 s
+
+Terrain and shoreline 87040 9804 5254
+Info: Saved as "Greenfield-Doon-Valley.blend"
+[agent_3d] stopped
+[D5] Unregistering Addon...
+cannot import name 'CYCLES_PT_context_material' from 'bpy.types' (unknown location)
+[D5] Unregistering Material Serialization...
+[D5] Cleaning up Modules...
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

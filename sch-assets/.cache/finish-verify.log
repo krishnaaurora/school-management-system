@@ -1,0 +1,10 @@
+00:11.234  blend            | Read blend: "C:\Users\krish\Desktop\SCH\Greenfield-Street-Finish.blend"
+[agent_3d] listening on 127.0.0.1:9875
+cars 291 [(-149.37, 56.06, 0.251), (-149.37, 61.5, 0.251), (-163.11, 14.66, 0.077)]
+trees [('Bark0.066', (-155.0, 57.0, 0.0)), ('Crown0.066', (-155.0, 57.0, 0.0)), ('TerminalSprig.001', (-155.0, 57.0, 0.0))]
+credits 3000
+missing []
+[agent_3d] stopped
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

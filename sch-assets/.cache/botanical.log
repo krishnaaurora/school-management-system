@@ -1,0 +1,14 @@
+C:\Users\krish\Desktop\SCH\school-management-system\tools\campus\botanical.py:85: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes=True
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+21:52:46 | INFO: Starting glTF 2.0 export
+21:52:46 | INFO: Extracting primitive: Leaf cluster
+21:52:46 | INFO: Primitives created: 1
+21:52:46 | INFO: Finished glTF 2.0 export in 0.33216190338134766 s
+00:44.125  render           | Saved: 'C:\Users\krish\Desktop\SCH\.cache\twig.png'
+
+Info: Saved as "sprig.blend"
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

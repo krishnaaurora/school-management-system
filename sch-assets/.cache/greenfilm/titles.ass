@@ -1,0 +1,52 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1280
+PlayResY: 720
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Main,Georgia,35,&H00F2F8FF,&H00FFFFFF,&H00000000,&H40000000,0,0,0,0,100,100,0,0,1,0,0,7,0,0,0,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.38,0:00:04.79,Main,,0,0,0,,{\fad(340,305)\pos(0,0)\p1\1c&H191E04&\1a&H65&}m 0 0 l 1280 0 1280 720 0 720
+Dialogue: 1,0:00:00.38,0:00:04.79,Main,,0,0,0,,{\fad(340,305)\an5\pos(640,289)\fnSegoe UI\b1\fs19\fsp4\1c&HA8D5F8&}A CAMPUS TOUR
+Dialogue: 1,0:00:00.38,0:00:04.79,Main,,0,0,0,,{\fad(340,305)\an5\pos(640,362)\fs68}Greenfield International School
+Dialogue: 1,0:00:00.38,0:00:04.79,Main,,0,0,0,,{\fad(340,305)\pos(594,431)\p1\1c&HA8D5F8&}m 0 0 l 92 0 92 2 0 2
+Dialogue: 0,0:00:05.21,0:00:08.54,Main,,0,0,0,,{\fad(340,305)\pos(54,570)\p1\1c&H243907&\1a&H16&}m 0 0 l 310 0 310 102 0 102
+Dialogue: 1,0:00:05.21,0:00:08.54,Main,,0,0,0,,{\fad(340,305)\pos(54,570)\p1\1c&H8CC6ED&}m 0 0 l 4 0 4 102 0 102
+Dialogue: 2,0:00:05.21,0:00:08.54,Main,,0,0,0,,{\fad(340,305)\pos(77,585)\fnSegoe UI\b1\fs16\fsp2\1c&HA8D5F8&}01    /    ARRIVAL
+Dialogue: 2,0:00:05.21,0:00:08.54,Main,,0,0,0,,{\fad(340,305)\pos(76,610)\fs35}Main entrance
+Dialogue: 0,0:00:08.96,0:00:12.29,Main,,0,0,0,,{\fad(340,305)\pos(54,570)\p1\1c&H243907&\1a&H16&}m 0 0 l 402 0 402 102 0 102
+Dialogue: 1,0:00:08.96,0:00:12.29,Main,,0,0,0,,{\fad(340,305)\pos(54,570)\p1\1c&H8CC6ED&}m 0 0 l 4 0 4 102 0 102
+Dialogue: 2,0:00:08.96,0:00:12.29,Main,,0,0,0,,{\fad(340,305)\pos(77,585)\fnSegoe UI\b1\fs16\fsp2\1c&HA8D5F8&}02    /    WELCOME
+Dialogue: 2,0:00:08.96,0:00:12.29,Main,,0,0,0,,{\fad(340,305)\pos(76,610)\fs35}Admissions reception
+Dialogue: 0,0:00:12.71,0:00:14.79,Main,,0,0,0,,{\fad(340,305)\pos(54,570)\p1\1c&H243907&\1a&H16&}m 0 0 l 279 0 279 102 0 102
+Dialogue: 1,0:00:12.71,0:00:14.79,Main,,0,0,0,,{\fad(340,305)\pos(54,570)\p1\1c&H8CC6ED&}m 0 0 l 4 0 4 102 0 102
+Dialogue: 2,0:00:12.71,0:00:14.79,Main,,0,0,0,,{\fad(340,305)\pos(77,585)\fnSegoe UI\b1\fs16\fsp2\1c&HA8D5F8&}03    /    ACADEMICS
+Dialogue: 2,0:00:12.71,0:00:14.79,Main,,0,0,0,,{\fad(340,305)\pos(76,610)\fs35}The gallery
+Dialogue: 0,0:00:15.21,0:00:17.92,Main,,0,0,0,,{\fad(340,305)\pos(54,570)\p1\1c&H243907&\1a&H16&}m 0 0 l 283 0 283 102 0 102
+Dialogue: 1,0:00:15.21,0:00:17.92,Main,,0,0,0,,{\fad(340,305)\pos(54,570)\p1\1c&H8CC6ED&}m 0 0 l 4 0 4 102 0 102
+Dialogue: 2,0:00:15.21,0:00:17.92,Main,,0,0,0,,{\fad(340,305)\pos(77,585)\fnSegoe UI\b1\fs16\fsp2\1c&HA8D5F8&}04    /    CLASSROOMS
+Dialogue: 2,0:00:15.21,0:00:17.92,Main,,0,0,0,,{\fad(340,305)\pos(76,610)\fs35}English
+Dialogue: 0,0:00:18.33,0:00:21.04,Main,,0,0,0,,{\fad(340,305)\pos(54,570)\p1\1c&H243907&\1a&H16&}m 0 0 l 273 0 273 102 0 102
+Dialogue: 1,0:00:18.33,0:00:21.04,Main,,0,0,0,,{\fad(340,305)\pos(54,570)\p1\1c&H8CC6ED&}m 0 0 l 4 0 4 102 0 102
+Dialogue: 2,0:00:18.33,0:00:21.04,Main,,0,0,0,,{\fad(340,305)\pos(77,585)\fnSegoe UI\b1\fs16\fsp2\1c&HA8D5F8&}05    /    LABORATORIES
+Dialogue: 2,0:00:18.33,0:00:21.04,Main,,0,0,0,,{\fad(340,305)\pos(76,610)\fs35}Science
+Dialogue: 0,0:00:21.46,0:00:24.79,Main,,0,0,0,,{\fad(340,305)\pos(54,570)\p1\1c&H243907&\1a&H16&}m 0 0 l 283 0 283 102 0 102
+Dialogue: 1,0:00:21.46,0:00:24.79,Main,,0,0,0,,{\fad(340,305)\pos(54,570)\p1\1c&H8CC6ED&}m 0 0 l 4 0 4 102 0 102
+Dialogue: 2,0:00:21.46,0:00:24.79,Main,,0,0,0,,{\fad(340,305)\pos(77,585)\fnSegoe UI\b1\fs16\fsp2\1c&HA8D5F8&}06    /    LABORATORIES
+Dialogue: 2,0:00:21.46,0:00:24.79,Main,,0,0,0,,{\fad(340,305)\pos(76,610)\fs35}Computing
+Dialogue: 0,0:00:25.21,0:00:29.79,Main,,0,0,0,,{\fad(340,305)\pos(54,570)\p1\1c&H243907&\1a&H16&}m 0 0 l 344 0 344 102 0 102
+Dialogue: 1,0:00:25.21,0:00:29.79,Main,,0,0,0,,{\fad(340,305)\pos(54,570)\p1\1c&H8CC6ED&}m 0 0 l 4 0 4 102 0 102
+Dialogue: 2,0:00:25.21,0:00:29.79,Main,,0,0,0,,{\fad(340,305)\pos(77,585)\fnSegoe UI\b1\fs16\fsp2\1c&HA8D5F8&}07    /    OUTDOORS
+Dialogue: 2,0:00:25.21,0:00:29.79,Main,,0,0,0,,{\fad(340,305)\pos(76,610)\fs35}Courtyard garden
+Dialogue: 0,0:00:30.21,0:00:34.79,Main,,0,0,0,,{\fad(340,305)\pos(887,48)\p1\1c&H243907&\1a&H16&}m 0 0 l 345 0 345 68 0 68
+Dialogue: 1,0:00:30.21,0:00:34.79,Main,,0,0,0,,{\fad(340,305)\pos(887,48)\p1\1c&H8CC6ED&}m 0 0 l 4 0 4 68 0 68
+Dialogue: 2,0:00:30.21,0:00:34.79,Main,,0,0,0,,{\fad(340,305)\pos(902.295,57.975)\fnSegoe UI\b1\fs13\fsp2\1c&HA8D5F8&}08    /    SPORT
+Dialogue: 2,0:00:30.21,0:00:34.79,Main,,0,0,0,,{\fad(340,305)\pos(901.63,74.6)\fs24}Cricket, football and athletics
+Dialogue: 0,0:00:35.21,0:00:39.75,Main,,0,0,0,,{\fad(340,305)\pos(0,0)\p1\1c&H191E04&\1a&H65&}m 0 0 l 1280 0 1280 720 0 720
+Dialogue: 1,0:00:35.21,0:00:39.75,Main,,0,0,0,,{\fad(340,305)\an5\pos(640,289)\fnSegoe UI\b1\fs19\fsp4\1c&HA8D5F8&}GREENFIELD INTERNATIONAL SCHOOL
+Dialogue: 1,0:00:35.21,0:00:39.75,Main,,0,0,0,,{\fad(340,305)\an5\pos(640,362)\fs68\i1}Dream. Learn. Grow. Lead.
+Dialogue: 1,0:00:35.21,0:00:39.75,Main,,0,0,0,,{\fad(340,305)\pos(594,431)\p1\1c&HA8D5F8&}m 0 0 l 92 0 92 2 0 2

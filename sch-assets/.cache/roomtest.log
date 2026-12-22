@@ -1,0 +1,26 @@
+00:03.797  blend            | Read blend: "C:\Users\krish\Desktop\SCH\Backups\Before-Interiors.blend"
+C:\Users\krish\Desktop\SCH\school-management-system\tools\campus\interiors.py:25: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes=True
+[agent_3d] listening on 127.0.0.1:9875
+[D5] Initialize Addon...
+[D5] Registering Addon...
+[D5][REGISTER] Registering Material Serialization...
+[D5] Loaded startup prefs: {'use_live_sync': True, 'use_live_view': True}
+INTERIORS 13505 7
+Info: Saved as "Greenfield-Interiors.blend"
+00:41.219  render           | Saved: 'C:\Users\krish\Desktop\SCH\Greenfield-Interior---Reception.png'
+01:18.031  render           | Saved: 'C:\Users\krish\Desktop\SCH\Greenfield-Interior---Corridor.png'
+01:53.281  render           | Saved: 'C:\Users\krish\Desktop\SCH\Greenfield-Interior---Student-services.png'
+02:27.110  render           | Saved: 'C:\Users\krish\Desktop\SCH\Greenfield-Interior---English.png'
+03:05.469  render           | Saved: 'C:\Users\krish\Desktop\SCH\Greenfield-Interior---Science-lab.png'
+03:39.844  render           | Saved: 'C:\Users\krish\Desktop\SCH\Greenfield-Interior---Computing-lab.png'
+04:15.703  render           | Saved: 'C:\Users\krish\Desktop\SCH\Greenfield-Interior---Mathematics.png'
+04:40.610  render           | Saved: 'C:\Users\krish\Desktop\SCH\Greenfield-02---Sports-grounds.png'
+[agent_3d] stopped
+[D5] Unregistering Addon...
+cannot import name 'CYCLES_PT_context_material' from 'bpy.types' (unknown location)
+[D5] Unregistering Material Serialization...
+[D5] Cleaning up Modules...
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

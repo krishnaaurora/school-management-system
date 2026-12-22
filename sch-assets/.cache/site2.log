@@ -1,0 +1,33 @@
+00:05.063  blend            | Read blend: "C:\Users\krish\Desktop\SCH\Greenfield-City-Buildings.blend"
+[agent_3d] listening on 127.0.0.1:9875
+[D5] Initialize Addon...
+[D5] Registering Addon...
+[D5][REGISTER] Registering Material Serialization...
+[D5] Loaded startup prefs: {'use_live_sync': True, 'use_live_view': True}
+SITE Loop road MESH (37.736976623535156, -45.651611328125, 0.03999999538064003) False False
+PTS [(0.2, -70.0), (-9.2, -70.0)]
+SITE Kerbs MESH (37.592529296875, -45.501708984375, 0.03100000135600567) False False
+SITE Road edge MESH (-8.0, -56.5, 0.0559999980032444) False False
+PTS [(-9.5, -68.0), (-6.5, -68.0)]
+SITE West footpath MESH (0.0, 0.0, 0.0) False False
+PTS [(-20.2, -18.0), (-17.8, -18.0), (-20.2, -39.6), (-17.8, -40.4), (-32.3, -51.8), (-31.7, -54.2), (-74.0, -51.8), (-74.0, -54.2), (-114.1, -54.8), (-113.9, -57.2)]
+SITE Walkway MESH (0.0, 0.0, 0.0) False False
+PTS [(-51.1, 29.0), (-52.9, 27.0), (-65.5, 42.2), (-66.5, 39.8), (-100.6, 50.2), (-101.4, 47.8), (-109.1, 58.0), (-110.9, 56.0)]
+SITE Ground MESH (0.0, 0.0, 0.0) False False
+SITE Track MESH (-75.0001220703125, -14.0, 0.05000000447034836) False False
+SITE Field MESH (-75.0, -14.0, 0.00800000037997961) False False
+SITE High street MESH (-8.853439331054688, 1.8770523071289062, 0.055000003427267075) False False
+SITE Hedge MESH (8.764366149902344, -7.290041923522949, 0.20074954628944397) True False
+SITE Hedge.1041 MESH (56.453224182128906, -7.303568363189697, 0.14537425339221954) True False
+SITE Street light.005 MESH (-3.0, -66.0, 3.0) False False
+SITE []
+SITE AgX - Medium High Contrast 0.07999999821186066
+SITE [('light.hdr', (1024, 512))]
+[agent_3d] stopped
+[D5] Unregistering Addon...
+cannot import name 'CYCLES_PT_context_material' from 'bpy.types' (unknown location)
+[D5] Unregistering Material Serialization...
+[D5] Cleaning up Modules...
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

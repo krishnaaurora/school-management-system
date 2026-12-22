@@ -1,0 +1,19 @@
+
+> frontend@0.0.0 build
+> vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 2051 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                         1.79 kB │ gzip:   0.94 kB
+dist/assets/index-B4Zbc7YU.css         99.22 kB │ gzip:  15.90 kB
+dist/assets/campusViewer-Cd6BPjxi.js  737.82 kB │ gzip: 195.67 kB
+dist/assets/index-8_QKMcXI.js         983.80 kB │ gzip: 236.14 kB
+✓ built in 23.08s
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.

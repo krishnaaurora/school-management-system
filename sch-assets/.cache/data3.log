@@ -1,0 +1,60 @@
+00:03.343  blend            | Read blend: "C:\Users\krish\Desktop\SCH\Greenfield-City-Buildings.blend"
+[agent_3d] listening on 127.0.0.1:9875
+[D5] Initialize Addon...
+[D5] Registering Addon...
+[D5][REGISTER] Registering Material Serialization...
+[D5] Loaded startup prefs: {'use_live_sync': True, 'use_live_view': True}
+Hornbeam True False (-12.149998664855957, -31.0, -0.05999999865889549) (4.334519386291504, 6.483978748321533, 7.5801591873168945)
+Bark0.030 False False (-135.60000610351562, 0.0, -0.05999999865889549) (4.60563850402832, 4.578581809997559, 7.704372406005859)
+Crown0.030 False False (-135.60000610351562, 0.0, -0.05999999865889549) (6.736276626586914, 6.623515605926514, 6.273802757263184)
+TerminalSprig.093 False False (-135.60000610351562, 18.0, -0.05999999865889549) (7.643733978271484, 7.5474162101745605, 6.8394951820373535)
+Garden hedges.001 False False (8.764366149902344, -7.290041923522949, -0.3173137605190277) (2.1048171520233154, 2.0856223106384277, 1.1667102575302124)
+Street Road False False (0.0, 0.0, 0.0) (564.0, 488.0, 0.0)
+High street False False (-8.853439331054688, 1.8770523071289062, 0.055000003427267075) (270.7068786621094, 156.6261444091797, 0.0)
+Evening False False (0.0, 0.0, 0.0) (0.0, 0.0, 0.0)
+Background [('Strength', 0.6800000071525574), ('Weight', 0.0)] [('Color', 'Environment Texture')]
+World Output [('Volume', 'SHADER')] [('Surface', 'Mix Shader')]
+Image Texture [] [('Vector', 'Vector Math')]
+Texture Coordinate [] []
+Vector Math [('Vector', 'VECTOR'), ('Vector', 'VECTOR'), ('Scale', 1.0)] [('Vector', 'Texture Coordinate')]
+Background.001 [('Strength', 1.649999976158142), ('Weight', 0.0)] [('Color', 'Mix (Legacy)')]
+Mix Shader [] [('Factor', 'Light Path'), ('Shader', 'Background'), ('Shader', 'Background.001')]
+Light Path [] []
+Environment Texture [('Vector', 'VECTOR')] []
+Separate XYZ [] [('Vector', 'Texture Coordinate')]
+Mix (Legacy) [('Color1', 'RGBA')] [('Factor', 'Map Range'), ('Color2', 'Image Texture')]
+Map Range [('From Min', 0.7049999833106995), ('From Max', 0.7400000095367432), ('To Min', 0.0), ('To Max', 1.0), ('Steps', 4.0), ('Vector', 'VECTOR'), ('From Min', 'VECTOR'), ('From Max', 'VECTOR'), ('To Min', 'VECTOR'), ('To Max', 'VECTOR'), ('Steps', 'VECTOR')] [('Value', 'Separate XYZ')]
+Student.066 (-37.9, -26.8, 0.0)
+Student.067 (-42.0, -12.4, 0.0)
+Student.068 (-47.7, -22.2, 0.0)
+Student.069 (-43.1, 1.4, 0.0)
+Student.070 (-46.1, -9.7, 0.0)
+Student.071 (-34.3, -2.4, 0.0)
+Student.072 (-34.5, -22.5, 0.0)
+Student.073 (-46.0, -24.2, 0.0)
+Student.074 (-41.0, -2.8, 0.0)
+Student.075 (-57.7, -18.3, 0.0)
+Student.076 (-34.2, -9.4, 0.0)
+Student.077 (-56.3, -5.2, 0.0)
+Student.078 (-32.2, -16.9, 0.0)
+Student.079 (-40.7, -11.2, 0.0)
+Student.080 (-57.7, -27.4, 0.0)
+Student.081 (-46.3, -27.0, 0.0)
+Student.082 (-51.0, -18.3, 0.0)
+Student.083 (-47.2, -16.8, 0.0)
+Student.084 (-44.9, -22.2, 0.0)
+Student.085 (-27.4, -27.5, 0.0)
+Student.086 (-26.7, -6.8, 0.0)
+Student.087 (-28.4, -30.6, 0.0)
+Student.088 (-31.4, 5.3, 0.0)
+Student.089 (-31.6, 2.4, 0.0)
+Student.090 (-27.9, -26.3, 0.0)
+Student.093 (-28.5, -2.8, 0.0)
+[agent_3d] stopped
+[D5] Unregistering Addon...
+cannot import name 'CYCLES_PT_context_material' from 'bpy.types' (unknown location)
+[D5] Unregistering Material Serialization...
+[D5] Cleaning up Modules...
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

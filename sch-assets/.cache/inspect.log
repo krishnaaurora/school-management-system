@@ -1,0 +1,59 @@
+00:08.391  blend            | Read blend: "C:\Users\krish\Desktop\SCH\Greenfield-City-Buildings.blend"
+[agent_3d] listening on 127.0.0.1:9875
+[D5] Initialize Addon...
+[D5] Registering Addon...
+[D5][REGISTER] Registering Material Serialization...
+[D5] Loaded startup prefs: {'use_live_sync': True, 'use_live_view': True}
+CYCLES Dusk Hero
+01 | Welcome centre 275 ['Masonry', 'Parapet cap', 'Mechanical enclosure']
+02 | East gallery 252 ['Masonry.001', 'Parapet cap.001', 'Mechanical enclosure.001']
+03 | Academic court 198 ['Masonry.002', 'Parapet cap.002', 'Mechanical enclosure.002']
+04 | Stair atrium 182 ['Reveal.002', 'Oak liner.014', 'Oak liner.015']
+05 | Academic west 148 ['Masonry.003', 'Parapet cap.003', 'Mechanical enclosure.003']
+06 | Arts centre 195 ['Masonry.004', 'Parapet cap.004', 'Mechanical enclosure.004']
+07 | Grounds 112 ['Ground', 'Kerbs', 'Loop road']
+08 | Athletics 85 ['Track', 'Lane', 'Lane.001']
+09 | Planting 1075 ['Hedge', 'Hedge.001', 'Hedge.002']
+10 | Photography 3 ['Hero', 'Evening', 'Site overview']
+11 | Student entrance 368 ['Brass medallion.001', 'Greenfield seal.001', 'Pedestrian link']
+12 | English 256 ['Teaching wall', 'Board frame', 'Board']
+13 | Mathematics 256 ['Teaching wall.001', 'Board frame.001', 'Board.001']
+14 | Science 328 ['Teaching wall.002', 'Board frame.002', 'Board.002']
+15 | Computing 280 ['Teaching wall.003', 'Board frame.003', 'Board.003']
+16 | Arrival 132 ['Hedge.1041', 'Hedge.1042', 'Hedge.1043']
+17 | Valley and woodland 313 ['Hornbeam', 'Hornbeam.001', 'Hornbeam.002']
+18 | Street and drop off 150 ['Access street', 'High street', 'Loop extension']
+19 | School transport 248 ['Bus body', 'Bonnet', 'Roof.002']
+20 | Students 94 ['Student', 'Student.001', 'Student.002']
+21 | Tours 3 ['Bus plaza', 'Foothills', 'Skyline']
+22 | Garden borders 445 ['Hedge.1139', 'Hedge.1140', 'Hedge.1141']
+23 | Campus edges 113 ['Junction', 'Loop join', 'Lane marker']
+24 | Hero entrance 47 ['Shield and ribbon', 'Roof membrane', 'Roof membrane.001']
+25 | ADMISSIONS 170 ['Foundation', 'Stone floor', 'Admissions upper']
+26 | ENROLMENT & COUNSELLING 170 ['Foundation.001', 'Stone floor.001', 'Admissions upper.001']
+27 | Admissions court 30 ['Admissions plaza', 'Central link', 'Garden walk']
+28 | Dehradun streets - OpenStreetMap contributors 0 []
+29 | Dehradun neighbourhood 0 []
+30 | Street life 106 ['Avenue tree', 'Trunk street', 'Avenue tree.001']
+31 | Finishing 67 ['Reception reflection', 'Reception reflection.001', 'Reception reflection.002']
+32 | Dehradun district 3 ['District streets', 'District buildings', 'District woodland']
+33 | Dehradun street detail 10 ['Street Road', 'Street Trim', 'Street Pavers']
+34 | Himalayan foothills 2 ['Foothills.001', 'Valley woodland']
+35 | Dehradun architecture 5 ['City Masonry', 'City Roof', 'City Glazing']
+36 | Branching trees 594 ['Bark0.001', 'Crown0.001', 'TerminalSprig.004']
+37 | City infrastructure 4 ['City Fixtures', 'City Pavement', 'City Lamps']
+38 | Market finishes 8 ['Rounded granite profile', 'Dressed kerbstones', 'Market road section']
+39 | Car Concept • Eric Chadwick, DGG • CC BY 4.0 291 ['WheelRearRRim', 'WheelRearRRim.001', 'WheelRearRRim.002']
+40 | Doon Valley and water garden 3282 ['Dehradun DSM 32 km', 'Valley forest fringe', 'Flowering pond margins']
+41 | Dehradun market facades 3 ['Doon Rooms', 'Doon Hardware', 'Doon Shop light']
+Collection 0 []
+WORLD [('Background', 'BACKGROUND'), ('World Output', 'OUTPUT_WORLD'), ('Image Texture', 'TEX_IMAGE'), ('Texture Coordinate', 'TEX_COORD'), ('Vector Math', 'VECT_MATH'), ('Background.001', 'BACKGROUND'), ('Mix Shader', 'MIX_SHADER'), ('Light Path', 'LIGHT_PATH'), ('Environment Texture', 'TEX_ENVIRONMENT'), ('Separate XYZ', 'SEPXYZ'), ('Mix (Legacy)', 'MIX_RGB'), ('Map Range', 'MAP_RANGE')]
+LIGHTS [('Evening', (1.128630518913269, -8.208893831351816e-08, -1.1267542839050293), 5.599999904632568), ('Corridor downlight', (0.0, 0.0, 0.0), 140.0), ('Corridor downlight.001', (0.0, 0.0, 0.0), 140.0), ('Corridor downlight.002', (0.0, 0.0, 0.0), 140.0), ('Corridor downlight.003', (0.0, 0.0, 0.0), 140.0), ('Softbox', (0.0, 0.0, 0.0), 90.0)]
+[agent_3d] stopped
+[D5] Unregistering Addon...
+cannot import name 'CYCLES_PT_context_material' from 'bpy.types' (unknown location)
+[D5] Unregistering Material Serialization...
+[D5] Cleaning up Modules...
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

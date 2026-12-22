@@ -1,0 +1,12 @@
+22:01:32 | INFO: Data are loaded, start creating Blender stuff
+22:01:32 | INFO: Blender create Mesh node Bark0
+22:01:32 | INFO: Blender create Mesh node Bark1
+22:01:32 | INFO: Blender create Mesh node Bark2
+22:01:32 | INFO: Blender create Mesh node Crown0
+22:01:32 | INFO: Blender create Mesh node Crown1
+22:01:32 | INFO: Blender create Mesh node Crown2
+22:01:33 | INFO: glTF import finished in 0.18s
+00:24.766  render           | Saved: 'C:\Users\krish\Desktop\SCH\.cache\woodland.png'
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

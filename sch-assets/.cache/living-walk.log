@@ -1,0 +1,64 @@
+TAP version 13
+# Subtest: English can be entered from the corridor and exited again
+ok 1 - English can be entered from the corridor and exited again
+  ---
+  duration_ms: 6.0223
+  type: 'test'
+  ...
+# Subtest: Maths can be entered from the corridor and exited again
+ok 2 - Maths can be entered from the corridor and exited again
+  ---
+  duration_ms: 5.1189
+  type: 'test'
+  ...
+# Subtest: Science can be entered from the corridor and exited again
+ok 3 - Science can be entered from the corridor and exited again
+  ---
+  duration_ms: 3.5615
+  type: 'test'
+  ...
+# Subtest: Computing can be entered from the corridor and exited again
+ok 4 - Computing can be entered from the corridor and exited again
+  ---
+  duration_ms: 2.2236
+  type: 'test'
+  ...
+# Subtest: walk between both reception desks around the bench
+ok 5 - walk between both reception desks around the bench
+  ---
+  duration_ms: 8.5023
+  type: 'test'
+  ...
+# Subtest: walking diagonally preserves speed and desks block movement
+ok 6 - walking diagonally preserves speed and desks block movement
+  ---
+  duration_ms: 1.9643
+  type: 'test'
+  ...
+# Subtest: Dehradun clock crosses midnight at 18:30 UTC
+ok 7 - Dehradun clock crosses midnight at 18:30 UTC
+  ---
+  duration_ms: 3.5227
+  type: 'test'
+  ...
+# Subtest: Live solar vector follows east to west in a Y-up scene
+ok 8 - Live solar vector follows east to west in a Y-up scene
+  ---
+  duration_ms: 2.4116
+  type: 'test'
+  ...
+# Subtest: Preview tracks the seasonal horizon and restores the live instant
+ok 9 - Preview tracks the seasonal horizon and restores the live instant
+  ---
+  duration_ms: 0.8789
+  type: 'test'
+  ...
+1..9
+# tests 9
+# suites 0
+# pass 9
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 277.1718

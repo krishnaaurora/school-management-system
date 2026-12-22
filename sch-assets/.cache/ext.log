@@ -1,0 +1,20 @@
+00:03.281  blend            | Read blend: "C:\Users\krish\Desktop\SCH\Greenfield-City-Buildings.blend"
+exterior.py:25: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+[agent_3d] listening on 127.0.0.1:9875
+[D5] Initialize Addon...
+[D5] Registering Addon...
+[D5][REGISTER] Registering Material Serialization...
+[D5] Loaded startup prefs: {'use_live_sync': True, 'use_live_view': True}
+LABELS [('Greenfield International School', (14.84999942779541, 0.8349887728691101, 0.0721977949142456)), ('Greenfield', (3.0399999618530273, 0.5154951214790344, 0.04457258805632591)), ('International School', (3.6499998569488525, 0.3158937692642212, 0.027377476915717125)), ('Learn • Grow • Belong', (2.690000057220459, 0.26226088404655457, 0.018422691151499748))]
+BUSH (1.1454788446426392, 1.1350327730178833, 0.634944498538971) (8.008000373840332, -66.94000244140625, 0.8349999785423279)
+00:17.390  render           | Saved: 'C:\Users\krish\Desktop\SCH\.cache\gate1.png'
+00:26.453  render           | Saved: 'C:\Users\krish\Desktop\SCH\.cache\sport1.png'
+Info: Saved as "Greenfield-Exterior.blend"
+[agent_3d] stopped
+[D5] Unregistering Addon...
+cannot import name 'CYCLES_PT_context_material' from 'bpy.types' (unknown location)
+[D5] Unregistering Material Serialization...
+[D5] Cleaning up Modules...
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

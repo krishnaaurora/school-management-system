@@ -1,0 +1,57 @@
+00:05.125  blend            | Read blend: "C:\Users\krish\Desktop\SCH\Greenfield-Avenue.blend"
+C:\Users\krish\Desktop\SCH\school-management-system\tools\campus\prepare_web.py:11: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes=True
+[agent_3d] listening on 127.0.0.1:9875
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+14:25:33 | INFO: Starting glTF 2.0 export
+14:25:33 | INFO: Extracting primitive: Ground
+14:25:34 | INFO: Primitives created: 35
+14:25:34 | INFO: Extracting primitive: Teaching wall
+14:25:34 | INFO: Primitives created: 14
+14:25:34 | INFO: Extracting primitive: District buildings
+14:25:34 | INFO: Primitives created: 1
+14:25:34 | INFO: Extracting primitive: District streets
+14:25:35 | INFO: Primitives created: 1
+14:25:35 | INFO: Extracting primitive: District woodland
+14:25:35 | INFO: Primitives created: 1
+14:25:35 | INFO: Extracting primitive: Leaf clusters.003
+14:25:35 | INFO: Primitives created: 1
+14:25:35 | INFO: Extracting primitive: Leaf clusters
+14:25:35 | INFO: Primitives created: 1
+14:25:35 | INFO: Extracting primitive: Leaf clusters.001
+14:25:35 | INFO: Primitives created: 1
+14:25:35 | INFO: Extracting primitive: Leaf clusters.004
+14:25:35 | INFO: Primitives created: 1
+14:25:35 | INFO: Extracting primitive: Valley tree gold
+14:25:35 | INFO: Primitives created: 3
+14:25:35 | INFO: Extracting primitive: Valley tree
+14:25:35 | INFO: Primitives created: 3
+14:25:36 | INFO: Extracting primitive: Pupil 2
+14:25:36 | INFO: Primitives created: 8
+14:25:36 | INFO: Extracting primitive: Pupil 1
+14:25:36 | INFO: Primitives created: 8
+14:25:36 | INFO: Extracting primitive: Pupil 6
+14:25:36 | INFO: Primitives created: 8
+14:25:36 | INFO: Extracting primitive: Pupil 7
+14:25:36 | INFO: Primitives created: 8
+14:25:36 | INFO: Extracting primitive: Pupil 4
+14:25:36 | INFO: Primitives created: 8
+14:25:36 | INFO: Extracting primitive: Pupil 0
+14:25:36 | INFO: Primitives created: 8
+14:25:36 | INFO: Extracting primitive: Pupil 5
+14:25:36 | INFO: Primitives created: 8
+14:25:36 | INFO: Extracting primitive: Pupil 3
+14:25:36 | INFO: Primitives created: 8
+14:25:36 | INFO: Extracting primitive: Seat.060
+14:25:36 | INFO: Primitives created: 8
+14:25:36 | INFO: Extracting primitive: Street Campus Auto glass
+14:25:36 | INFO: Primitives created: 1
+14:25:36 | INFO: Extracting primitive: Street Campus Bodywork
+14:25:36 | INFO: Primitives created: 1
+14:25:37 | INFO: Finished glTF 2.0 export in 3.6013569831848145 s
+
+[agent_3d] stopped
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

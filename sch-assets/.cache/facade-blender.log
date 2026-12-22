@@ -1,0 +1,41 @@
+00:20.547  blend            | Read blend: "C:\Users\krish\Desktop\SCH\Greenfield-Doon-Valley.blend"
+C:\Users\krish\Desktop\SCH\school-management-system\tools\campus\facades_blender.py:37: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes=True
+[agent_3d] listening on 127.0.0.1:9875
+[D5] Initialize Addon...
+[D5] Registering Addon...
+[D5][REGISTER] Registering Material Serialization...
+[D5] Loaded startup prefs: {'use_live_sync': True, 'use_live_view': True}
+Doon Rooms 4341
+Doon Hardware 15881
+Doon Shop light 120
+Info: Saved as "Greenfield-City-Buildings.blend"
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+07:32:57 | INFO: Starting glTF 2.0 export
+07:32:57 | INFO: Extracting primitive: City Glazing
+07:32:57 | INFO: Primitives created: 1
+07:32:57 | INFO: Extracting primitive: City Masonry
+07:32:57 | INFO: Primitives created: 1
+07:32:57 | INFO: Extracting primitive: City Roof
+07:32:57 | INFO: Primitives created: 1
+07:32:57 | INFO: Extracting primitive: City Shopfront
+07:32:57 | INFO: Primitives created: 1
+07:32:57 | INFO: Extracting primitive: City Solar
+07:32:58 | INFO: Primitives created: 1
+07:32:58 | INFO: Extracting primitive: Doon Hardware
+07:32:58 | INFO: Primitives created: 1
+07:32:58 | INFO: Extracting primitive: Doon Rooms
+07:32:58 | INFO: Primitives created: 1
+07:32:58 | INFO: Extracting primitive: Doon Shop light
+07:32:58 | INFO: Primitives created: 1
+07:32:58 | INFO: Finished glTF 2.0 export in 1.1287691593170166 s
+
+[agent_3d] stopped
+[D5] Unregistering Addon...
+cannot import name 'CYCLES_PT_context_material' from 'bpy.types' (unknown location)
+[D5] Unregistering Material Serialization...
+[D5] Cleaning up Modules...
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

@@ -1,0 +1,56 @@
+00:06.813  blend            | Read blend: "C:\Users\krish\Desktop\SCH\Greenfield-Dehradun.blend"
+C:\Users\krish\Desktop\SCH\school-management-system\tools\campus\city_blender.py:25: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat.use_nodes = True
+[agent_3d] listening on 127.0.0.1:9875
+C:\Users\krish\Desktop\SCH\school-management-system\tools\campus\prepare_web.py:11: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes=True
+Info: Saved as "Greenfield-City.blend"
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+13:50:34 | INFO: Starting glTF 2.0 export
+13:50:34 | INFO: Extracting primitive: Ground
+13:50:36 | INFO: Primitives created: 37
+13:50:36 | INFO: Extracting primitive: Teaching wall
+13:50:36 | INFO: Primitives created: 14
+13:50:36 | INFO: Extracting primitive: District buildings
+13:50:36 | INFO: Primitives created: 1
+13:50:36 | INFO: Extracting primitive: District streets
+13:50:36 | INFO: Primitives created: 1
+13:50:37 | INFO: Extracting primitive: District woodland
+13:50:37 | INFO: Primitives created: 1
+13:50:37 | INFO: Extracting primitive: Leaf clusters.003
+13:50:37 | INFO: Primitives created: 1
+13:50:37 | INFO: Extracting primitive: Leaf clusters
+13:50:37 | INFO: Primitives created: 1
+13:50:37 | INFO: Extracting primitive: Leaf clusters.001
+13:50:37 | INFO: Primitives created: 1
+13:50:37 | INFO: Extracting primitive: Leaf clusters.004
+13:50:37 | INFO: Primitives created: 1
+13:50:37 | INFO: Extracting primitive: Valley tree gold
+13:50:37 | INFO: Primitives created: 3
+13:50:37 | INFO: Extracting primitive: Valley tree
+13:50:37 | INFO: Primitives created: 3
+13:50:38 | INFO: Extracting primitive: Pupil 2
+13:50:38 | INFO: Primitives created: 8
+13:50:38 | INFO: Extracting primitive: Pupil 1
+13:50:38 | INFO: Primitives created: 8
+13:50:38 | INFO: Extracting primitive: Pupil 6
+13:50:38 | INFO: Primitives created: 8
+13:50:38 | INFO: Extracting primitive: Pupil 7
+13:50:38 | INFO: Primitives created: 8
+13:50:38 | INFO: Extracting primitive: Pupil 4
+13:50:38 | INFO: Primitives created: 8
+13:50:38 | INFO: Extracting primitive: Pupil 0
+13:50:38 | INFO: Primitives created: 8
+13:50:38 | INFO: Extracting primitive: Pupil 5
+13:50:38 | INFO: Primitives created: 8
+13:50:38 | INFO: Extracting primitive: Pupil 3
+13:50:38 | INFO: Primitives created: 8
+13:50:38 | INFO: Extracting primitive: Seat.060
+13:50:38 | INFO: Primitives created: 8
+13:50:40 | INFO: Finished glTF 2.0 export in 6.238960027694702 s
+
+[agent_3d] stopped
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

@@ -1,0 +1,114 @@
+22:21:28 | INFO: Data are loaded, start creating Blender stuff
+22:21:28 | INFO: Blender create Mesh node BodyUnderside
+22:21:28 | INFO: Blender create Mesh node BodyWindshield
+22:21:28 | INFO: Blender create Mesh node BodyWindshieldGasket
+22:21:28 | INFO: Blender create Mesh node BodyWindshieldWipers
+22:21:28 | INFO: Blender create Mesh node BodyWindshieldWipersBase
+22:21:28 | INFO: Blender create Mesh node Engine
+22:21:28 | INFO: Blender create Mesh node InteriorCage
+22:21:28 | INFO: Blender create Mesh node InteriorDashMid
+22:21:28 | INFO: Blender create Mesh node InteriorDashSides
+22:21:28 | INFO: Blender create Mesh node InteriorFloor
+22:21:28 | INFO: Blender create Mesh node InteriorFloormats
+22:21:28 | INFO: Blender create Mesh node 85
+22:21:28 | INFO: Blender create Mesh node InteriorPedalAccel
+22:21:28 | INFO: Blender create Mesh node InteriorPedalAccelArm
+22:21:28 | INFO: Blender create Mesh node InteriorPedalBrake
+22:21:28 | INFO: Blender create Mesh node InteriorPedalBrakeArm
+22:21:28 | INFO: Blender create Mesh node InteriorPillar
+22:21:28 | INFO: Blender create Mesh node InteriorSeatsColor1
+22:21:28 | INFO: Blender create Mesh node InteriorSeatsColor2
+22:21:28 | INFO: Blender create Mesh node InteriorSeatsFrame1
+22:21:28 | INFO: Blender create Mesh node InteriorSeatsFrame2
+22:21:28 | INFO: Blender create Mesh node InteriorSteeringBase
+22:21:28 | INFO: Blender create Mesh node InteriorSteeringCylinder
+22:21:28 | INFO: Blender create Mesh node InteriorSteeringEmblem
+22:21:28 | INFO: Blender create Mesh node InteriorSteeringWheel04
+22:21:28 | INFO: Blender create Mesh node InteriorSteeringWheel01
+22:21:28 | INFO: Blender create Mesh node InteriorSteeringWheel02
+22:21:28 | INFO: Blender create Mesh node InteriorSteeringWheel03
+22:21:28 | INFO: Blender create Mesh node InteriorSteeringDash
+22:21:28 | INFO: Blender create Mesh node InteriorSteeringDashColumn
+22:21:28 | INFO: Blender create Mesh node InteriorSteeringHandleL
+22:21:28 | INFO: Blender create Mesh node InteriorSteeringHandleR
+22:21:28 | INFO: Blender create Mesh node License Plate
+22:21:28 | INFO: Blender create Mesh node BodyRoofPanel
+22:21:29 | INFO: Blender create Mesh node BodyRearPanelsColor1
+22:21:29 | INFO: Blender create Mesh node InteriorRearHatch
+22:21:29 | INFO: Blender create Mesh node 86
+22:21:29 | INFO: Blender create Mesh node BodyWindowsRearSides
+22:21:29 | INFO: Blender create Mesh node BodyTurnsignalsRear
+22:21:29 | INFO: Blender create Mesh node BodyTaillightsPanels
+22:21:29 | INFO: Blender create Mesh node BodyTaillights
+22:21:29 | INFO: Blender create Mesh node BodyRearwindow
+22:21:29 | INFO: Blender create Mesh node BodyPillars
+22:21:29 | INFO: Blender create Mesh node BodyPanelsColor2
+22:21:29 | INFO: Blender create Mesh node BodyHood
+22:21:29 | INFO: Blender create Mesh node BodyHoodInterior01
+22:21:29 | INFO: Blender create Mesh node BodyHoodInterior02
+22:21:29 | INFO: Blender create Mesh node BodyHoodTopgrill
+22:21:29 | INFO: Blender create Mesh node BodyHoodUnder
+22:21:29 | INFO: Blender create Mesh node BodyHeadlights
+22:21:29 | INFO: Blender create Mesh node BodyDoorRColor1
+22:21:29 | INFO: Blender create Mesh node BodyDoorRColor2
+22:21:29 | INFO: Blender create Mesh node BodyDoorRHandle01
+22:21:29 | INFO: Blender create Mesh node BodyDoorRHandle02
+22:21:29 | INFO: Blender create Mesh node BodyDoorRMirror
+22:21:29 | INFO: Blender create Mesh node BodyDoorRMirrorColor1
+22:21:29 | INFO: Blender create Mesh node BodyDoorRMirrorColor2
+22:21:29 | INFO: Blender create Mesh node BodyDoorRWindow
+22:21:29 | INFO: Blender create Mesh node BodyDoorRWindowGasket
+22:21:29 | INFO: Blender create Mesh node 87
+22:21:29 | INFO: Blender create Mesh node InteriorDoorR02
+22:21:29 | INFO: Blender create Mesh node InteriorDoorR03
+22:21:29 | INFO: Blender create Mesh node InteriorDoorR04
+22:21:29 | INFO: Blender create Mesh node InteriorDoorR05
+22:21:29 | INFO: Blender create Mesh node InteriorDoorR06
+22:21:29 | INFO: Blender create Mesh node BodyDoorLColor1
+22:21:29 | INFO: Blender create Mesh node InteriorDoorL04
+22:21:29 | INFO: Blender create Mesh node 88
+22:21:29 | INFO: Blender create Mesh node InteriorDoorL02
+22:21:29 | INFO: Blender create Mesh node InteriorDoorL03
+22:21:29 | INFO: Blender create Mesh node InteriorDoorL05
+22:21:29 | INFO: Blender create Mesh node InteriorDoorL06
+22:21:29 | INFO: Blender create Mesh node BodyDoorLColor2
+22:21:29 | INFO: Blender create Mesh node BodyDoorLHandle01
+22:21:29 | INFO: Blender create Mesh node BodyDoorLHandle02
+22:21:29 | INFO: Blender create Mesh node BodyDoorLMirror
+22:21:29 | INFO: Blender create Mesh node BodyDoorLMirrorColor1
+22:21:29 | INFO: Blender create Mesh node BodyDoorLWindowGasket
+22:21:29 | INFO: Blender create Mesh node BodyDoorLWindow
+22:21:29 | INFO: Blender create Mesh node BodyDoorLMirrorColor2
+22:21:29 | INFO: Blender create Mesh node 90
+22:21:29 | INFO: Blender create Mesh node WheelFrontLBrakePad
+22:21:30 | INFO: Blender create Mesh node WheelFrontLBrakeDisc
+22:21:30 | INFO: Blender create Mesh node 89
+22:21:30 | INFO: Blender create Mesh node 92
+22:21:30 | INFO: Blender create Mesh node WheelFrontRBrakePad
+22:21:30 | INFO: Blender create Mesh node WheelFrontRBrakeDisc
+22:21:30 | INFO: Blender create Mesh node 91
+22:21:30 | INFO: Blender create Mesh node WheelRearLBrakeDisc
+22:21:30 | INFO: Blender create Mesh node WheelRearLBrakePad
+22:21:30 | INFO: Blender create Mesh node 94
+22:21:30 | INFO: Blender create Mesh node 93
+22:21:30 | INFO: Blender create Mesh node WheelRearRBrakeDisc
+22:21:30 | INFO: Blender create Mesh node WheelRearRBrakePad
+22:21:30 | INFO: Blender create Mesh node 96
+22:21:30 | INFO: Blender create Mesh node 95
+22:21:30 | INFO: Blender create Mesh node Axles
+22:21:30 | INFO: glTF import finished in 2.25s
+C:\Users\krish\Desktop\SCH\school-management-system\tools\campus\coupe.py:47: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  m.use_nodes=True
+Imported extents <Vector (-1.1690, -2.4172, -0.1593)> <Vector (1.1690, 1.9402, 1.1487)>
+Info: Saved as "coupe.blend"
+Web coupe <Vector (4.3568, 1.9410, 1.2562)> 22205
+INFO Draco is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_draco_bridge.dll
+INFO MeshOptimizer is available, use library at C:\Program Files\Blender Foundation\Blender 5.2\5.2\scripts\addons_core\io_scene_gltf2\bf_intern_meshopt_bridge.dll
+22:21:34 | INFO: Starting glTF 2.0 export
+22:21:34 | INFO: Extracting primitive: BodyUnderside.001
+22:21:34 | INFO: Primitives created: 5
+22:21:34 | INFO: Finished glTF 2.0 export in 0.3491976261138916 s
+
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit

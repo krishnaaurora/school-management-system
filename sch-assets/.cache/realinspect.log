@@ -1,0 +1,9 @@
+00:06.656  blend            | Read blend: "C:\Users\krish\Desktop\SCH\Greenfield-Infrastructure.blend"
+[agent_3d] listening on 127.0.0.1:9875
+[('Masonry', 6), ('Parapet cap', 6), ('Sill', 6), ('Sill.001', 6), ('Sill.002', 6), ('Sill.003', 6), ('Sill.004', 6), ('Sill.005', 6), ('Sill.006', 6), ('Sill.007', 6), ('Sill.008', 6), ('Sill.009', 6), ('Sill.010', 6), ('Sill.011', 6), ('Sill.012', 6), ('Sill.013', 6), ('Sill.014', 6), ('Sill.015', 6), ('Sill.016', 6), ('Sill.017', 6), ('Sill.018', 6), ('Sill.019', 6), ('Sill.020', 6), ('Sill.021', 6), ('Sill.022', 6), ('Sill.023', 6), ('Sill.024', 6), ('Sill.025', 6), ('Sill.026', 6), ('Oak liner', 6), ('Oak liner.001', 6), ('Oak liner.002', 6), ('Oak liner.003', 6), ('Oak liner.004', 6), ('Oak liner.005', 6), ('Oak liner.006', 6), ('Oak liner.007', 6), ('Oak liner.008', 6), ('Oak liner.009', 6), ('Oak liner.010', 6), ('Oak liner.011', 6), ('Oak liner.012', 6), ('Oak liner.013', 6), ('Soffit', 6), ('Lobby wall', 6), ('Masonry.001', 6), ('Parapet cap.001', 6), ('Sill.027', 6), ('Sill.028', 6), ('Sill.029', 6), ('Sill.030', 6), ('Sill.031', 6), ('Sill.032', 6), ('Sill.033', 6)]
+[('BACKGROUND', 'Background'), ('OUTPUT_WORLD', 'World Output'), ('TEX_IMAGE', 'Image Texture'), ('TEX_COORD', 'Texture Coordinate'), ('VECT_MATH', 'Vector Math'), ('BACKGROUND', 'Background.001'), ('MIX_SHADER', 'Mix Shader'), ('LIGHT_PATH', 'Light Path'), ('TEX_ENVIRONMENT', 'Environment Texture'), ('SEPXYZ', 'Separate XYZ'), ('MIX_RGB', 'Mix (Legacy)'), ('MAP_RANGE', 'Map Range')]
+[('Evening', 5.599999904632568), ('Corridor downlight', 140.0), ('Corridor downlight.001', 140.0), ('Corridor downlight.002', 140.0), ('Corridor downlight.003', 140.0), ('Softbox', 90.0)]
+[agent_3d] stopped
+Blender 5.2.2 LTS (hash d13f752e3b9c built 2026-09-15 01:37:04)
+
+Blender quit
