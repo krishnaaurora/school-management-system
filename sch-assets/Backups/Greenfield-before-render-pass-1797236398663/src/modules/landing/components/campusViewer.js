@@ -1,0 +1,144 @@
+import { Scene, WebGLRenderer, PerspectiveCamera, HemisphereLight, DirectionalLight, PointLight, FogExp2, PCFShadowMap } from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { HDRLoader } from 'three/addons/loaders/HDRLoader.js';
+import { EquirectangularReflectionMapping, ACESFilmicToneMapping } from 'three';
+import { walkingControls } from './campusWalk';
+import { detailMaterial, landscapeTextures } from './campusMaterials';
+
+// Coordinates in metres after Blender's Z-up to glTF Y-up conversion.
+const views = {
+  Courtyard: [[0, 15.6, 65], [0, 3.1, 0]],
+  'Bus plaza': [[53, 4.6, 23], [73, 2.5, 7]],
+  Hills: [[-16, 40, 94], [0, 13, -45]],
+  'Admissions court': [[61, 10, 93], [65, 3.3, 49]],
+  Dehradun: [[94, 126, 205], [0, 6, -38]],
+  Overview: [[-10, 145, 172], [-12, 0, 0]],
+  Arrival: [[75, 3, 15], [79, 5.2, -4]],
+  Entrance: [[19, 5, 31], [25, 6, 10]],
+  Track: [[-34, 25, 63], [-65, 0, 13]],
+};
+
+export function createViewer(canvas, setStatus) {
+  const renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.6));
+  renderer.toneMapping = ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.13;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = PCFShadowMap;
+  renderer.shadowMap.autoUpdate = false;
+  const scene = new Scene();
+  scene.fog = new FogExp2(0xcac4b7, 0.00104);
+  const camera = new PerspectiveCamera(46, 1, 0.15, 1800);
+  const controls = new OrbitControls(camera, canvas);
+  controls.minDistance = 7;
+  controls.maxDistance = 340;
+  controls.maxPolarAngle = Math.PI / 2 - 0.04;
+  controls.enablePan = false;
+  const sun = new DirectionalLight(0xffdb9e, 3.35);
+  sun.position.set(-103, 54, 49);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, { left: -108, right: 108, top: 108, bottom: -108, near: 1, far: 260 });
+  sun.shadow.camera.updateProjectionMatrix();
+  sun.shadow.normalBias = 0.055;
+  const fill = new HemisphereLight(0xfff9ef, 0xd4cabb, 1.2);
+  scene.add(sun, fill);
+
+  const roomLight = new PointLight(0xfff6e7, 17, 9);
+  scene.add(roomLight);
+  const draw = () => {
+    const { x, z } = camera.position;
+    const near = controls.enabled ? Math.max(0.3, controls.getDistance() / 85) : 0.09;
+    if (camera.near !== near) {
+      camera.near = near;
+      camera.updateProjectionMatrix();
+    }
+    roomLight.visible = !controls.enabled && (z < -3.8 || z > 45 && z < 55);
+    if (roomLight.visible) {
+      roomLight.position.set(z < -8 ? 61 + Math.round((x - 61) / 10) * 10 : x, 4.6, z < -8 ? -13 : -6);
+      if (z > 45) roomLight.position.set(x < 65 ? 49 : 81, 4.6, 50);
+    }
+    renderer.render(scene, camera);
+  };
+  const walk = walkingControls(canvas, camera, draw);
+  const resize = () => {
+    const { clientWidth: w, clientHeight: h } = canvas;
+    if (!w || !h) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    const heroFov = 2 * Math.atan(0.75 / camera.aspect) * 180 / Math.PI;
+    camera.fov = controls.enabled ? Math.min(78, Math.max(45.4, heroFov)) : (camera.aspect < 1 ? 89 : 69);
+    camera.updateProjectionMatrix();
+    draw();
+  };
+  function show(name) {
+    controls.enabled = Boolean(views[name]);
+    walk.show(name);
+    fill.intensity = controls.enabled ? 1.2 : 2.05;
+    if (controls.enabled) {
+      const [eye, target] = views[name];
+      camera.position.fromArray(eye);
+      controls.target.fromArray(target);
+      controls.update();
+    }
+    resize();
+  }
+  function zoom(factor) {
+    camera.position.sub(controls.target).multiplyScalar(factor).add(controls.target);
+    controls.update();
+  }
+  show('Courtyard');
+  const observer = new ResizeObserver(resize);
+  observer.observe(canvas);
+  controls.addEventListener('change', draw);
+
+  function release(root) {
+    root.traverse(object => {
+      if (!object.isMesh) return;
+      object.geometry.dispose();
+      object.material.map?.dispose();
+      object.material.dispose();
+      if (object.isInstancedMesh) object.dispose();
+    });
+  }
+  let disposed = false;
+  const failed = () => { if (!disposed) setStatus('failed'); };
+  canvas.addEventListener('webglcontextlost', failed);
+  const textures = landscapeTextures(draw);
+  new HDRLoader().load('/landscape/light.hdr', sky => {
+    if (disposed) return sky.dispose();
+    sky.mapping = EquirectangularReflectionMapping;
+    scene.background = scene.environment = sky;
+    scene.backgroundIntensity = 0.96;
+    scene.environmentIntensity = 0.37;
+    draw();
+  }, undefined, () => { /* Keep the gradient and hemisphere light offline. */ });
+  new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync('/greenfield-campus.glb').then(({ scene: campus }) => {
+    if (disposed) return release(campus);
+    campus.traverse(o => {
+      if (!o.isMesh) return;
+      detailMaterial(o.material, textures);
+      o.castShadow = !o.material.transparent;
+      o.receiveShadow = true;
+    });
+    scene.add(campus);
+    renderer.shadowMap.needsUpdate = true;
+    resize();
+    setStatus('ready');
+  }).catch(failed);
+
+  return { show, zoom, move: walk.move, dispose() {
+    disposed = true;
+    observer.disconnect();
+    walk.dispose();
+    textures.dispose();
+    scene.environment?.dispose();
+    controls.dispose();
+    canvas.removeEventListener('webglcontextlost', failed);
+    release(scene);
+    sun.shadow.dispose();
+    renderer.dispose();
+  }};
+}

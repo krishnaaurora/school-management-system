@@ -1,0 +1,269 @@
+import {
+  BufferGeometry, Color, DoubleSide, Float32BufferAttribute, InstancedMesh, Matrix4,
+  Mesh, MeshBasicMaterial, MeshLambertMaterial, MirroredRepeatWrapping, SRGBColorSpace, TextureLoader, Uint32BufferAttribute, Vector3,
+} from 'three';
+
+const base = '/landscape/';
+const noise = `
+  float hashLand(vec2 p){
+    vec3 q=fract(p.xyx*vec3(.1031,.103,.0973));
+    q+=dot(q,q.yzx+33.33);
+    return fract((q.x+q.y)*q.z);
+  }
+  float valueLand(vec2 p) {
+    vec2 a=floor(p), b=fract(p);
+    b=b*b*(3.-2.*b);
+    return mix(mix(hashLand(a),hashLand(a+vec2(1,0)),b.x),
+      mix(hashLand(a+vec2(0,1)),hashLand(a+1.),b.x),b.y);
+  }
+  `;
+
+function terrainSurface(material, map, rock, type) {
+  material.map = map;
+  material.color.setScalar(1);
+  material.customProgramCacheKey = () => 'nature-'+type;
+  material.onBeforeCompile = shader => {
+    shader.uniforms.strata = {value:rock};
+    const header = 'varying vec3 site; varying float incline;\n';
+    shader.vertexShader = header + shader.vertexShader.replace('#include <project_vertex>', `
+      #include <project_vertex>
+      site=(modelMatrix*vec4(transformed,1.)).xyz;
+      incline=abs(normal.y);`);
+    shader.fragmentShader = header+'uniform sampler2D strata;\n'+noise+shader.fragmentShader.replace(
+      '#include <map_fragment>', type === 'rock' ? `
+      vec2 uv=site.xz+site.y*vec2(.12,.16);
+      float stoneMix=valueLand(uv*.026)*.68+valueLand(uv*.19)*.32;
+      vec3 woods=texture2D(map,uv/54.).rgb*vec3(.22,.48,.76);
+      float scrub=valueLand(uv*.42)+valueLand(uv*.85);
+      woods*=.56+.49*scrub;
+      vec2 axis=normalize(site.xz);
+      vec3 cliff=mix(texture2D(strata,site.zy/42.).rgb,texture2D(strata,site.xy/42.).rgb,axis.y*axis.y);
+      float exposure=smoothstep(.58,.89,1.-incline+stoneMix*.33+site.y*.0009);
+      diffuseColor.rgb=mix(woods,cliff*vec3(.52,.65,.83),exposure)*(.44+.86*stoneMix);
+      ` : `
+      vec2 uv=site.xz;
+      float moisture=valueLand(uv*.058)*.6+valueLand(uv*.32)*.4;
+      uv+=vec2(valueLand(uv*.31),valueLand(uv*.39+22.))*1.25;
+      vec3 shortGrass=texture2D(map,uv/3.3).rgb;
+      vec3 mixedGrass=texture2D(map,mat2(.8,.6,-.6,.8)*uv/9.).rgb;
+      vec3 sod=mix(shortGrass,mixedGrass,.35);
+      vec3 tint=mix(vec3(.92,1.66,.79),vec3(.48,1.25,.67),moisture);
+      float mowing=.95+.065*smoothstep(-.25,.25,sin(site.x*.86));
+      diffuseColor.rgb=sod*tint*${type === 'pitch' ? 'mowing*.81' : '(.89+.15*moisture)'};
+      `);
+    if (type === 'rock') shader.fragmentShader = shader.fragmentShader.replace('#include <fog_fragment>', `
+      float mist=1.-exp(-pow(length(cameraPosition-site)*.00091,2.));
+      gl_FragColor.rgb=mix(gl_FragColor.rgb,vec3(.66,.74,.82),mist);`);
+  };
+  material.needsUpdate = true;
+}
+
+// Each radial row wraps without duplicating the seam.
+function foothills(data, ground, rock) {
+  const samples = new Int16Array(data);
+  const columns = 1024, rows = 74;
+  if (samples.length !== rows*columns) throw new Error('Invalid terrain dimensions');
+  const xyz = new Float32Array(samples.length*3), faces = new Uint32Array((rows-1)*columns*6);
+  for (let i=0;i<samples.length;i++) {
+    const theta = i%columns*Math.PI*2/columns;
+    const radius = 515+735*Math.floor(i/columns)/(rows-1);
+    xyz[3*i]=radius*Math.cos(theta);
+    xyz[3*i+1]=samples[i]/89;
+    xyz[3*i+2]=-radius*Math.sin(theta);
+    if (i<samples.length-columns) {
+      const next = i%columns===columns-1 ? i+1-columns : i+1;
+      faces.set([i,i+columns,next,next,i+columns,next+columns],i*6);
+    }
+  }
+  const geo = new BufferGeometry();
+  geo.setAttribute('position',new Float32BufferAttribute(xyz,3));
+  geo.setIndex(new Uint32BufferAttribute(faces,1));
+  geo.computeVertexNormals();
+  const mat = new MeshLambertMaterial({side:DoubleSide});
+  terrainSurface(mat,ground,rock,'rock');
+  return new Mesh(geo,mat);
+}
+
+// Three intersecting foliage planes share one transparent Cycles render.
+// The stem sits at 57% across the source and 6% above its lower edge.
+function crowns(map, points, bush=false, nearby=false) {
+  const geo = new BufferGeometry(), xyz=[], uv=[], faces=[];
+  for(let i=0;i<(nearby ? 3 : 4);i++) {
+    const angle=i*Math.PI/3;
+    for(const [u,v] of [[0,0],[1,0],[1,1],[0,1]]) {
+      const x=(u-(bush ? .54 : .57))*1.14;
+      if (i===3) {
+        xyz.push(x,(bush ? .52 : .72)+x*.16,(v-.5)*.94);
+        uv.push(u,.34+v*.66);
+      } else {
+        xyz.push(x*Math.cos(angle),(v-(bush?0:.06))*1.13,x*Math.sin(angle));
+        uv.push(u,bush ? .34+v*.66 : v);
+      }
+    }
+    const k=i*4;
+    faces.push(k,k+1,k+2,k,k+2,k+3);
+  }
+  geo.setAttribute('position',new Float32BufferAttribute(xyz,3));
+  geo.setAttribute('uv',new Float32BufferAttribute(uv,2));
+  geo.setIndex(faces);
+  const mat = new MeshBasicMaterial({map,alphaTest:.31,side:DoubleSide,toneMapped:false});
+  const trees = new InstancedMesh(geo,mat,points.length);
+  const m=new Matrix4(), scale=new Vector3(), tint=new Color();
+  points.forEach(([x,y,z,width,height,autumn],i)=>{
+    m.makeRotationY(i*2.39996).scale(scale.set(width,height,width)).setPosition(x,y,z);
+    trees.setMatrixAt(i,m);
+    tint.setRGB(.9+.53*Math.sin(i*14.2)**2, .98+.47*Math.sin(i*3.7)**2, .72+.36*Math.sin(i*.2)**2);
+    if (bush) tint.multiplyScalar(1.35);
+    if (autumn) tint.setRGB(3.1,1.31,.39);
+    trees.setColorAt(i,tint);
+  });
+  return trees;
+}
+
+// Build a single tuft and repeat it along the planted borders. Only anchor
+// blades close to soil level, keeping paths and the pitch clear.
+function borderGrass(borders) {
+  const xyz=[], colors=[];
+  for(let i=0;i<17;i++) {
+    const angle=i*2.39996, x=Math.cos(angle), z=Math.sin(angle);
+    const r=.031*(i%5), h=.22+.12*Math.sin(i*7.73);
+    xyz.push(x*r-.016*z,0,z*r+.016*x, x*r+.016*z,0,z*r-.016*x, x*(r+.12),h,z*(r+.12));
+    colors.push(.032,.047,.009, .032,.047,.009, .21,.31,.061);
+  }
+  const geometry=new BufferGeometry();
+  geometry.setAttribute('position',new Float32BufferAttribute(xyz,3));
+  geometry.setAttribute('color',new Float32BufferAttribute(colors,3));
+  geometry.computeVertexNormals();
+  const sites=borders.filter(([x,y,z,w])=>Math.abs(x)<105 && Math.abs(z)<85 && y<.2 && w<3.8);
+  const material=new MeshLambertMaterial({side:DoubleSide,vertexColors:true});
+  const grass=new InstancedMesh(geometry,material,sites.length*3);
+  const m=new Matrix4();
+  sites.forEach(([x,,z,w],i)=>{
+    for(let k=0;k<3;k++) {
+      const a=i*2.4+k*2.09;
+      m.makeRotationY(a).setPosition(x+.4*w*Math.cos(a),-.01,z+.4*w*Math.sin(a));
+      grass.setMatrixAt(i*3+k,m);
+    }
+  });
+  grass.receiveShadow=true;
+  return grass;
+}
+
+export function natureLayer(campus, repaint) {
+  const loader = new TextureLoader();
+  const controller = new AbortController();
+  const textures = [];
+  const ended = () => controller.signal.aborted;
+  const data = async file => {
+    const response = await fetch(base+file,{signal:controller.signal});
+    if (!response.ok) throw new Error(file);
+    return file.endsWith('json') ? response.json() : response.arrayBuffer();
+  };
+  async function texture(name) {
+    const t=await loader.loadAsync(base+name+'.webp');
+    if (ended()) {t.dispose();return;}
+    t.colorSpace=SRGBColorSpace;
+    if(name!=='canopy') t.wrapS=t.wrapT=MirroredRepeatWrapping;
+    textures.push(t);
+    return t;
+  }
+  const warn = error => {if(!ended()) console.warn('Using original landscape',error);};
+  // Record the original transforms before distance culling compacts the batches.
+  const borders=[], avenue=[], ornamentals=[];
+  const transform=new Matrix4(), center=new Vector3(), size=new Vector3();
+  campus.updateMatrixWorld(true);
+  campus.traverse(o=>{
+    if (!o.isInstancedMesh) return;
+    const name=o.material.name;
+    const border=name.startsWith('Leaf ');
+    if (!border && !['November','tree_small_02_leaves'].includes(name)) return;
+    if (border) ornamentals.push(o);
+    for(let i=0;i<o.count;i++) {
+      o.getMatrixAt(i,transform);
+      transform.premultiply(o.matrixWorld);
+      center.setFromMatrixPosition(transform);
+      size.setFromMatrixScale(transform);
+      if (border) borders.push([center.x,center.y-size.y,center.z,2.75*size.x,2.04*size.y]);
+      else avenue.push([center.x,center.y,center.z,3.95*size.x,4.53*size.y,name==='November']);
+    }
+  });
+  texture('grass_ground').then(grass=>{
+    if(ended())return;
+    campus.traverse(o=>{
+      const mat=o.material;
+      if(mat && ['Turf','Meadow'].includes(mat.name)) terrainSurface(mat,grass,null,mat.name==='Turf'?'pitch':'grass');
+    });
+    repaint();
+  }).catch(warn);
+  Promise.all([data('foothills.bin'),texture('aerial_grass_rock'),texture('rock_face_03')]).then(args=>{
+    if(ended())return;
+    const belt=foothills(...args);
+    campus.traverse(o=>{
+      if(['Forested ridge','Granite mountains','Distant ridge'].includes(o.material?.name)) o.visible=false;
+      if(o.material?.name==='Pasture') terrainSurface(o.material,args[1],args[2],'rock');
+    });
+    campus.add(belt);
+    heights=new Int16Array(args[0]);
+    upland();
+    repaint();
+  }).catch(warn);
+  let grove, district, heights;
+  function upland() {
+    if (!grove || !heights || ended()) return;
+    const points=[];
+    let seed=91;
+    const random=()=> (seed=Math.imul(48271,seed)>>>0)/4294967296;
+    for(let i=0;i<7300;i++){
+      const row=14+Math.floor(random()*26), col=Math.floor(random()*1024);
+      const index=row*1024+col;
+      const altitude=heights[index]/89;
+      if (altitude<18 || altitude>105 || Math.abs(heights[index+1024]-heights[index])>940) continue;
+      const a=col*Math.PI/512, r=515+735*row/73;
+      const h=6+random()*12;
+      points.push([r*Math.cos(a),altitude-2,-r*Math.sin(a),h*.82,h]);
+    }
+    const forest=crowns(grove[0],points);
+    forest.material.color.setRGB(.48,.65,.65);
+    campus.add(forest);
+    repaint();
+  }
+  function plant() {
+    if (!grove || !district || ended()) return;
+    const [map,points]=grove;
+    const instances=points.map(([x,y,r])=>[x,.01,-y,2.75*r,3.1*r]);
+    const m=new Matrix4(),v=new Vector3(),s=new Vector3();
+    district.traverse(o=>{
+      if(o.material?.name==='District woodland') o.visible=false;
+      if(o.name==='Valley grove') {
+        o.visible=false;
+        for(let i=0;i<o.count;i++){
+          o.getMatrixAt(i,m);
+          v.setFromMatrixPosition(m);
+          s.setFromMatrixScale(m);
+          instances.push([v.x,v.y-s.x*.64,v.z,2.9*s.x,2.9*s.y]);
+        }
+      }
+    });
+    district.add(crowns(map,instances));
+    repaint();
+  }
+  Promise.all([texture('canopy'),data('groves.json')]).then(result=>{
+    if (ended()) return;
+    for (const shrub of ornamentals) {
+      shrub.geometry.scale(.68,.68,.68);
+      shrub.material.color.multiplyScalar(.44);
+    }
+    campus.traverse(o=>{if (o.name==='Canopy fallback') o.visible=false;});
+    const canopy=crowns(result[0],avenue,false,true);
+    canopy.castShadow=true;
+    campus.add(crowns(result[0],borders,true,true),canopy,borderGrass(borders));
+    repaint(true);
+    grove=result;
+    plant();
+    upland();
+  }).catch(warn);
+  return {
+    connect(city){district=city;plant();},
+    dispose(){controller.abort();textures.forEach(t=>t.dispose());}
+  };
+}
